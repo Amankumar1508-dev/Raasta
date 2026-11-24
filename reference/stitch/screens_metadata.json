@@ -1,0 +1,122 @@
+[
+  {
+    "index": 1,
+    "title": "Raasta - Me",
+    "id": "d61ab2fbcc4246beb8a73726f54c32d0",
+    "slug": "01_raasta_me",
+    "width": "780",
+    "height": "2242",
+    "deviceType": "MOBILE",
+    "screenType": "DESIGN",
+    "htmlLength": 18965,
+    "screenshotSize": 449426
+  },
+  {
+    "index": 2,
+    "title": "Raasta - Place Detail",
+    "id": "61fd24f599084598be79c230d9ff32ba",
+    "slug": "02_raasta_place_detail",
+    "width": "780",
+    "height": "4098",
+    "deviceType": "MOBILE",
+    "screenType": "DESIGN",
+    "htmlLength": 23054,
+    "screenshotSize": 520959
+  },
+  {
+    "index": 3,
+    "title": "Raasta - Ask Raasta",
+    "id": "f5af410a1ab442258596967bc6705906",
+    "slug": "03_raasta_ask_raasta",
+    "width": "780",
+    "height": "1930",
+    "deviceType": "MOBILE",
+    "screenType": "DESIGN",
+    "htmlLength": 18772,
+    "screenshotSize": 416875
+  },
+  {
+    "index": 4,
+    "title": "Raasta - Live Trip",
+    "id": "3a7a601060dd48b4bd38effd11803c5c",
+    "slug": "04_raasta_live_trip",
+    "width": "780",
+    "height": "1976",
+    "deviceType": "MOBILE",
+    "screenType": "DESIGN",
+    "htmlLength": 16626,
+    "screenshotSize": 762209
+  },
+  {
+    "index": 5,
+    "title": "Raasta - Explore",
+    "id": "4bd0312a49154c579f0fb6a43b7452f6",
+    "slug": "05_raasta_explore",
+    "width": "780",
+    "height": "3268",
+    "deviceType": "MOBILE",
+    "screenType": "DESIGN",
+    "htmlLength": 24534,
+    "screenshotSize": 1763833
+  },
+  {
+    "index": 6,
+    "title": "Raasta - Route Detail",
+    "id": "e9137df1a9d34149b47aeed461c53e6b",
+    "slug": "06_raasta_route_detail",
+    "width": "780",
+    "height": "2324",
+    "deviceType": "MOBILE",
+    "screenType": "DESIGN",
+    "htmlLength": 17366,
+    "screenshotSize": 577500
+  },
+  {
+    "index": 7,
+    "title": "Raasta - Login",
+    "id": "5b7a4f398f41486e9caae8576874d9bd",
+    "slug": "07_raasta_login",
+    "width": "780",
+    "height": "1768",
+    "deviceType": "MOBILE",
+    "screenType": "DESIGN",
+    "htmlLength": 14346,
+    "screenshotSize": 192539
+  },
+  {
+    "index": 8,
+    "title": "Raasta - Route Results",
+    "id": "15098bb6bc4a42a8bb4e03229f2f1aa0",
+    "slug": "08_raasta_route_results",
+    "width": "780",
+    "height": "2086",
+    "deviceType": "MOBILE",
+    "screenType": "DESIGN",
+    "htmlLength": 20101,
+    "screenshotSize": 465811
+  },
+  {
+    "index": 9,
+    "title": "Raasta - Plan (Bhopal Smart Transit)",
+    "id": "01378d4a728d4bb3b61f2c1e2c38c6f6",
+    "slug": "09_raasta_plan",
+    "width": "780",
+    "height": "3106",
+    "deviceType": "MOBILE",
+    "screenType": "DESIGN",
+    "htmlLength": 35664,
+    "screenshotSize": 785181
+  },
+  {
+    "index": 10,
+    "title": "Raasta - Bhopal Smart Transit (Mobile Site - Light Theme)",
+    "id": "a906601329754e21aef3e2b8edfcdf32",
+    "slug": "10_raasta_bhopal_smart_transit_mobile_site",
+    "width": "780",
+    "height": "1768",
+    "deviceType": "MOBILE",
+    "screenType": "DESIGN",
+    "htmlLength": 8343,
+    "screenshotSize": 2861
+  }
+]

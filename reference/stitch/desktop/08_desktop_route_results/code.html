@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>Raasta Bhopal Smart Transit</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-error-container":"#ffdad6","on-surface":"#dfe0fe","error-container":"#93000a","surface-dim":"#0f1227","on-error":"#690005","secondary-fixed-dim":"#c1c4e7","on-secondary-fixed-variant":"#414561","surface-container":"#1b1e34","error":"#ffb4ab","on-tertiary-fixed":"#22005d","on-tertiary":"#3a0093","secondary":"#c1c4e7","surface-container-high":"#26283f","surface-bright":"#35384f","on-primary-container":"#f2eeff","surface-container-highest":"#30334a","secondary-fixed":"#dee0ff","inverse-on-surface":"#2c2f45","on-primary":"#23099d","background":"#0f1227","tertiary":"#cfbdff","secondary-container":"#434764","inverse-surface":"#dfe0fe","on-primary-fixed-variant":"#3b2fb3","tertiary-container":"#7951de","on-tertiary-fixed-variant":"#5221b5","on-secondary-fixed":"#161a33","tertiary-fixed-dim":"#cfbdff","inverse-primary":"#544bcb","surface-container-lowest":"#090c21","surface":"#0f1227","primary-fixed":"#e3dfff","on-primary-fixed":"#120068","on-background":"#dfe0fe","outline":"#918f9f","surface-tint":"#c4c0ff","on-tertiary-container":"#f5edff","on-secondary":"#2b2f4a","on-surface-variant":"#c8c4d6","outline-variant":"#474554","primary-container":"#635bdb","primary-fixed-dim":"#c4c0ff","primary":"#c4c0ff","surface-container-low":"#171a2f","on-secondary-container":"#b3b6d8","tertiary-fixed":"#e8ddff","surface-variant":"#30334a"},borderRadius:{DEFAULT:"1rem",lg:"2rem",xl:"3rem",full:"9999px"},spacing:{"space-xl":"2rem","space-xs":"0.25rem",margin:"1.25rem","space-lg":"1.5rem",gutter:"1rem","space-md":"1rem","space-sm":"0.5rem"},fontFamily:{"display-mobile":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"]},fontSize:{"display-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-lg":["14px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"headline-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.02em",fontWeight:"600"}],"label-sm":["10px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"700"}],"display-lg":["36px",{lineHeight:"44px",letterSpacing:"-0.03em",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-7xl mx-auto px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><a class="flex items-center gap-space-sm group" data-path="landing" href="#"><div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center shadow-[0_8px_24px_rgba(99,91,219,0.45)] group-hover:scale-105 transition-transform"><span class="material-symbols-outlined text-on-primary-container text-[22px]">near_me</span></div><div class="flex flex-col"><span class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface leading-none">Raasta</span><span class="font-label-sm text-label-sm tracking-widest text-primary font-bold uppercase mt-1">BHOPAL TRANSIT</span></div></a></div><nav class="hidden lg:flex items-center gap-space-xs p-1.5 rounded-full bg-surface-container-low" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-full text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="plan" href="#">Plan</a><a class="px-space-md py-space-sm rounded-full text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="explore" href="#">Explore</a><a class="px-space-md py-space-sm rounded-full text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all flex items-center gap-1.5" data-path="ask" href="#">Ask Transit<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span></a><a class="px-space-md py-space-sm rounded-full text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="trips-and-me" href="#">Trips &amp; Me</a></nav><div class="flex items-center gap-space-sm"><div class="flex items-center p-1 rounded-full bg-surface-container-low"><button class="px-space-sm py-1 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm uppercase font-bold" type="button">EN</button><button class="px-space-sm py-1 rounded-full text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm uppercase font-bold transition-colors" type="button">HI</button></div><div class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[18px]">dark_mode</span></div><a class="flex items-center gap-space-xs pl-space-xs pr-space-md py-1 rounded-full bg-surface-container-high hover:bg-surface-container-highest transition-colors" data-path="trips-and-me" href="#"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="hidden sm:inline font-label-md text-label-md text-on-surface">Rider</span></a></div></div></header><main class="w-full pt-20 flex-1 bg-surface"><div class="flex flex-col w-full">
+<div class="w-full max-w-[1600px] mx-auto px-margin py-space-md">
+<!-- Split Layout Container -->
+<div class="flex flex-col lg:flex-row gap-space-lg items-start relative min-h-[calc(100vh-8.5rem)]">
+<!-- LEFT PANEL: 460px width -->
+<aside class="w-full lg:w-[460px] lg:shrink-0 flex flex-col gap-space-md">
+<!-- Top Nav & Breadcrumbs Context -->
+<div class="bg-surface-container-low rounded-lg p-space-md shadow-md">
+<div class="flex items-center gap-space-sm mb-space-xs">
+<a class="w-10 h-10 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface flex items-center justify-center transition-transform hover:-translate-x-0.5 active:scale-95" data-path="plan" href="#">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</a>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-space-xs text-primary font-label-sm uppercase tracking-wider">
+<span>Multi-Modal Routing</span>
+<span>•</span>
+<span class="inline-flex items-center gap-1 text-[#2FBF71] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-[#2FBF71] animate-ping"></span>Live</span>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface truncate">Bhanpur → Lake View</h1>
+</div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm pl-12">
+<span>3 recommended transit routes found</span>
+<span class="font-label-sm text-secondary uppercase bg-surface-container px-2 py-0.5 rounded-full">10:14 AM Dep</span>
+</div>
+</div>
+<!-- Sort / Filter Chips -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-1" id="filter-pill-group">
+<button class="px-space-md py-space-xs rounded-full bg-primary-container text-on-primary-container font-label-md shadow-sm transition-all flex items-center gap-1.5 whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+            Smart Combo
+          </button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md transition-all whitespace-nowrap" type="button">
+            Lowest Fare
+          </button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md transition-all whitespace-nowrap" type="button">
+            Fastest Route
+          </button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md transition-all whitespace-nowrap" type="button">
+            Least Walking
+          </button>
+</div>
+<!-- Route Cards Container -->
+<div class="flex flex-col gap-space-md">
+<!-- Card 1: Selected / Cheapest -->
+<article class="relative rounded-lg p-space-md bg-surface-container-high shadow-xl cursor-pointer transition-all hover:translate-y-[-2px] group overflow-hidden" style="background-color: #242852; box-shadow: 0 14px 34px -8px rgba(99, 91, 219, 0.28), 0 0 0 1.5px #635BDB;">
+<!-- Subtle accent top glow indicator -->
+<div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-container via-tertiary to-primary-container"></div>
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm uppercase tracking-wide">Cheapest Pick</span>
+<span class="px-space-sm py-0.5 rounded-full bg-[#1b3d2b] text-[#55e096] font-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">bolt</span>
+                  Saves ₹130 vs direct cab
+                </span>
+</div>
+<div class="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+<!-- Modal Steps Visual Row -->
+<div class="flex items-center gap-space-xs my-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[16px]">directions_walk</span>
+</div>
+<div class="w-4 h-0.5 bg-primary/40"></div>
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[16px]">directions_bus</span>
+</div>
+<div class="w-4 h-0.5 bg-primary/40"></div>
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[16px]">directions_bus</span>
+</div>
+<div class="w-4 h-0.5 bg-primary/40"></div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[16px]">directions_walk</span>
+</div>
+<span class="font-label-sm text-secondary ml-auto bg-surface-container px-2 py-1 rounded-full">BRTS 102 → TR-4</span>
+</div>
+<!-- Price and Time Section -->
+<div class="flex items-baseline justify-between pt-space-xs">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg font-bold text-on-surface leading-none">₹50</span>
+<span class="font-body-md text-body-md text-on-surface-variant line-through">₹180</span>
+<span class="font-label-sm text-secondary uppercase font-semibold">Total fare</span>
+</div>
+<div class="text-right">
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface">52 min</div>
+<div class="font-label-sm text-secondary">Departs 10:14 AM</div>
+</div>
+</div>
+<!-- Transfer Note & Link -->
+<div class="mt-space-sm pt-space-sm bg-surface-container-low/60 -mx-space-md -mb-space-md px-space-md py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-1.5 font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-tertiary text-[16px]">sync_alt</span>
+<span>1 swift change at <strong class="text-on-surface font-semibold">Lalghati</strong> (3 min wait)</span>
+</div>
+<a class="font-label-md text-primary hover:text-on-surface font-bold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform" data-path="live-trip" href="#">
+                View Details →
+              </a>
+</div>
+</article>
+<!-- Card 2: Easiest -->
+<article class="relative rounded-lg p-space-md bg-surface-container shadow-md cursor-pointer transition-all hover:bg-surface-container-high hover:translate-y-[-2px] group">
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm uppercase tracking-wide">Easiest • No transfers</span>
+<span class="font-label-sm text-secondary">Departs 10:20 AM</span>
+</div>
+<div class="flex items-center gap-space-xs my-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">directions_walk</span>
+</div>
+<div class="w-5 h-0.5 bg-outline-variant"></div>
+<div class="w-8 h-8 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">subway</span>
+</div>
+<div class="w-5 h-0.5 bg-outline-variant"></div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">directions_walk</span>
+</div>
+<span class="font-label-sm text-on-surface-variant ml-auto bg-surface-container-low px-2 py-1 rounded-full">Orange Metro Line</span>
+</div>
+<div class="flex items-baseline justify-between pt-space-xs">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface">₹65</span>
+<span class="font-label-sm text-on-surface-variant uppercase">Standard Token</span>
+</div>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">45 min</span>
+<span class="block font-label-sm text-on-surface-variant">Direct journey</span>
+</div>
+</div>
+</article>
+<!-- Card 3: Fastest -->
+<article class="relative rounded-lg p-space-md bg-surface-container shadow-md cursor-pointer transition-all hover:bg-surface-container-high hover:translate-y-[-2px] group">
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container-highest text-primary font-label-sm uppercase tracking-wide">Fastest Transit</span>
+<span class="font-label-sm text-secondary">Departs 10:18 AM</span>
+</div>
+<div class="flex items-center gap-space-xs my-space-sm">
+<div class="w-8 h-8 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">subway</span>
+</div>
+<div class="w-5 h-0.5 bg-outline-variant"></div>
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">directions_bus</span>
+</div>
+<div class="w-5 h-0.5 bg-outline-variant"></div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">directions_walk</span>
+</div>
+<span class="font-label-sm text-on-surface-variant ml-auto bg-surface-container-low px-2 py-1 rounded-full">Metro + Lake Feeder</span>
+</div>
+<div class="flex items-baseline justify-between pt-space-xs">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface">₹80</span>
+<span class="font-label-sm text-on-surface-variant uppercase">Express QR</span>
+</div>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">38 min</span>
+<span class="block font-label-sm text-on-surface-variant">1 connection</span>
+</div>
+</div>
+</article>
+</div>
+<!-- Guaranteed Transit Pass Guarantee Banner -->
+<div class="rounded-lg bg-surface-container-low p-space-md flex items-center gap-space-md shadow-sm">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+<div class="min-w-0">
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">Bhopal Transit Smart Pass</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Unlimited day travel across all BRTS &amp; feeder buses for just ₹90. Instant tap-and-pay enabled.</p>
+</div>
+</div>
+</aside>
+<!-- RIGHT PANEL: Interactive Dark Transit Map & HUD -->
+<section class="flex-1 w-full h-[620px] lg:h-[calc(100vh-9.5rem)] lg:sticky lg:top-24 rounded-xl overflow-hidden bg-surface-container-lowest relative shadow-2xl flex flex-col justify-between">
+<!-- Synthetic Visual Dark-Mode Map Canvas with Vector Route & Pulses -->
+<div class="absolute inset-0 bg-[#0c0e1e] overflow-hidden pointer-events-none">
+<!-- Background Grid / Streets overlay pattern -->
+<svg class="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="60" id="grid-pattern" patternunits="userSpaceOnUse" width="60">
+<path d="M 60 0 L 0 0 0 60" fill="none" stroke="#635BDB" stroke-width="0.75"></path>
+</pattern>
+</defs>
+<rect fill="url(#grid-pattern)" height="100%" width="100%"></rect>
+<!-- City Road Arterials -->
+<path d="M -50 180 Q 320 220 540 120 T 1100 240" fill="none" stroke="#26283F" stroke-width="12"></path>
+<path d="M 200 -20 Q 350 300 480 600 T 900 900" fill="none" stroke="#26283F" stroke-width="10"></path>
+<path d="M 80 480 C 290 420 500 560 980 420" fill="none" stroke="#26283F" stroke-width="8"></path>
+<!-- Upper Lake & Lower Lake Waterbody Silhouettes -->
+<path d="M 520 380 C 640 330 780 340 880 430 C 960 500 900 620 780 640 C 660 660 560 620 500 520 Z" fill="#141838" opacity="0.9"></path>
+<path d="M 740 320 C 800 300 860 310 900 350 C 930 380 910 420 860 430 C 820 440 760 400 740 350 Z" fill="#141838" opacity="0.8"></path>
+</svg>
+<!-- SVG Glowing Transit Path from Bhanpur (Top Left) to Lake View (Bottom Right) -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter height="140%" id="electric-glow" width="140%" x="-20%" y="-20%">
+<fegaussianblur result="blur" stddeviation="6"></fegaussianblur>
+<femerge>
+<femergenode in="blur"></femergenode>
+<femergenode in="SourceGraphic"></femergenode>
+</femerge>
+</filter>
+<lineargradient id="route-gradient" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#cfbdff"></stop>
+<stop offset="48%" stop-color="#635bdb"></stop>
+<stop offset="100%" stop-color="#8a63f0"></stop>
+</lineargradient>
+</defs>
+<!-- Active Journey Line -->
+<!-- Path Bhanpur (180, 140) -> Lalghati Transfer (470, 310) -> VIP Road Lake View (760, 480) -->
+<path d="M 180 140 C 270 200, 380 230, 470 310 C 560 390, 650 440, 760 480" fill="none" filter="url(#electric-glow)" stroke="#635bdb" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path>
+<path d="M 180 140 C 270 200, 380 230, 470 310 C 560 390, 650 440, 760 480" fill="none" stroke="#ffffff" stroke-dasharray="8 6" stroke-linecap="round" stroke-width="2"></path>
+<!-- Bhanpur Origin Marker -->
+<circle cx="180" cy="140" fill="#635bdb" opacity="0.3" r="16"></circle>
+<circle cx="180" cy="140" fill="#ffffff" r="8" stroke="#635bdb" stroke-width="4"></circle>
+<!-- Lalghati Transfer Pulse -->
+<circle cx="470" cy="310" fill="#7951de" opacity="0.25" r="28">
+<animate attributename="r" dur="2.4s" repeatcount="indefinite" values="14;34;14"></animate>
+<animate attributename="opacity" dur="2.4s" repeatcount="indefinite" values="0.4;0.05;0.4"></animate>
+</circle>
+<circle cx="470" cy="310" fill="#7951de" r="12" stroke="#ffffff" stroke-width="3"></circle>
+<!-- Lake View Destination Marker -->
+<circle cx="760" cy="480" fill="#cfbdff" opacity="0.3" r="22"></circle>
+<circle cx="760" cy="480" fill="#2fbf71" r="9" stroke="#ffffff" stroke-width="3"></circle>
+</svg>
+</div>
+<!-- Top Map HUD: Quick Controls & Status Overlay -->
+<div class="relative z-10 p-space-md flex items-center justify-between pointer-events-auto">
+<div class="flex items-center gap-space-xs bg-surface-container/90 backdrop-blur-xl px-space-md py-space-xs rounded-full shadow-lg">
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-on-surface font-bold uppercase tracking-wider">Live Satellite Radar • BRTS Corridors</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="w-10 h-10 rounded-full bg-surface-container/90 backdrop-blur-xl hover:bg-surface-container-high text-on-surface flex items-center justify-center shadow-lg transition-transform active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">layers</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-container/90 backdrop-blur-xl hover:bg-surface-container-high text-on-surface flex items-center justify-center shadow-lg transition-transform active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">my_location</span>
+</button>
+<div class="flex flex-col bg-surface-container/90 backdrop-blur-xl rounded-full shadow-lg overflow-hidden">
+<button class="w-10 h-9 hover:bg-surface-container-high text-on-surface flex items-center justify-center active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+<button class="w-10 h-9 hover:bg-surface-container-high text-on-surface flex items-center justify-center active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+</div>
+</div>
+</div>
+<!-- In-Map Pin Annotations (HTML Floating Badges) -->
+<div class="relative z-10 flex-1 pointer-events-none">
+<!-- Bhanpur Stop Tag -->
+<div class="absolute top-[18%] left-[12%] bg-surface-container-high/90 backdrop-blur-md px-3 py-1 rounded-full shadow-lg pointer-events-auto flex items-center gap-1.5 transform -translate-x-1/2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-on-surface font-bold">Bhanpur Bus Stand</span>
+</div>
+<!-- Lalghati Transfer Node Tag -->
+<div class="absolute top-[42%] left-[46%] bg-surface-container-high/95 backdrop-blur-md px-3 py-1.5 rounded-full shadow-xl pointer-events-auto flex items-center gap-2 transform -translate-x-1/2">
+<span class="material-symbols-outlined text-tertiary text-[16px]">transfer_within_a_station</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-on-surface font-bold leading-tight">Lalghati Junction</span>
+<span class="text-[9px] text-[#2FBF71] font-bold leading-none">Transfer to TR-4 (Platform 2)</span>
+</div>
+</div>
+<!-- Lake View Destination Tag -->
+<div class="absolute top-[66%] left-[74%] bg-surface-container-high/95 backdrop-blur-md px-3 py-1.5 rounded-full shadow-xl pointer-events-auto flex items-center gap-2 transform -translate-x-1/2">
+<span class="material-symbols-outlined text-[#2FBF71] text-[18px]">flag</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-on-surface font-bold leading-tight">Lake View Promenade</span>
+<span class="text-[9px] text-secondary font-bold leading-none">Upper Lake Bhopal</span>
+</div>
+</div>
+</div>
+<!-- Bottom Floating Summary Card & Primary Gradient CTA Pill -->
+<div class="relative z-10 p-space-md pointer-events-auto">
+<div class="w-full bg-surface-container-high/90 backdrop-blur-2xl rounded-lg p-space-md shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-space-md" style="box-shadow: 0 20px 40px -10px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.08);">
+<!-- Left Info Block -->
+<div class="flex items-center gap-space-md">
+<div class="w-14 h-14 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 shadow-lg">
+<span class="material-symbols-outlined text-[30px]">directions_bus</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-0.5">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Cheapest Transit Selected</span>
+<span class="px-2 py-0.5 rounded-full bg-[#1b3d2b] text-[#55e096] text-[11px] font-bold">52 min</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span>BRTS Bus 102 arrives at Bhanpur in <strong class="text-[#2FBF71]">3 mins</strong></span>
+<span>•</span>
+<span>Platform 1A</span>
+</p>
+</div>
+</div>
+<!-- Right CTA Block -->
+<div class="flex items-center gap-space-sm w-full md:w-auto">
+<div class="hidden sm:flex flex-col text-right mr-space-xs">
+<span class="font-label-sm text-secondary uppercase font-bold">Total Fare</span>
+<span class="font-headline-md text-headline-md font-bold text-on-surface">₹50</span>
+</div>
+<a class="flex-1 md:flex-initial h-[52px] px-space-lg rounded-full bg-gradient-to-r from-primary-container to-tertiary-container hover:opacity-95 text-on-primary-container font-label-lg font-bold flex items-center justify-center gap-space-xs shadow-[0_8px_24px_rgba(99,91,219,0.45)] transition-all hover:scale-[1.02] active:scale-95 whitespace-nowrap" data-path="live-trip" href="#">
+<span>Start trip now</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Secondary Context Grid: Bhopal Transit Highlights -->
+<div class="mt-space-xl grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Card: Lake View Destination Preview -->
+<div class="rounded-lg bg-surface-container p-space-md flex items-center gap-space-md">
+<div class="w-16 h-16 rounded-full overflow-hidden shrink-0 shadow-md">
+<img class="w-full h-full object-cover" data-alt="Bhopal Upper Lake scenic sunset promenade with boats and reflections in dark blue and purple dusk lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA4_ID5TW6QsYuWgodduAapR-Nc5OQVeqNZJXuGN88QEVJ0N-X3m3QIo87m6l24sIvcWIYRiG5lGc5DLgU6Q1Da44gHYLapIOXds95ssOOopTZt8MvzU87JFN1pjUZ0vVOL1DmROGDSVNId1NszZzgAfnplOhpyr-jH7dlpUOhO910uH0w1tNu8veQCa9vV-yYZFvpNHAEvcyPTq9vkO09r3qdX_OoZNRITzGsP7t3"/>
+</div>
+<div class="min-w-0">
+<span class="font-label-sm text-primary uppercase font-bold tracking-wider">Destination Hub</span>
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">VIP Road &amp; Upper Lake</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">Pedestrian walkway, cruise jetty, and lakeside cafes.</p>
+</div>
+</div>
+<!-- Card: Smart City Integration -->
+<div class="rounded-lg bg-surface-container p-space-md flex items-center gap-space-md">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center text-secondary shrink-0 shadow-md">
+<span class="material-symbols-outlined text-[32px]">qr_code_scanner</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-sm text-secondary uppercase font-bold tracking-wider">Digital Ticketing</span>
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">Unified Bhopal QR</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">Single barcode works on Metro feeder &amp; city buses seamlessly.</p>
+</div>
+</div>
+<!-- Card: Clean Mobility Notice -->
+<div class="rounded-lg bg-surface-container p-space-md flex items-center gap-space-md">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center text-[#2FBF71] shrink-0 shadow-md">
+<span class="material-symbols-outlined text-[32px]">eco</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-sm text-[#2FBF71] uppercase font-bold tracking-wider">Zero Emission Route</span>
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">100% Electric Fleet</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">Saves 1.8 kg CO2 compared to private automotive transit.</p>
+</div>
+</div>
+</div>
+</div>
+<script>
+    // Lightweight toggle for sorting pill chips
+    document.querySelectorAll('#filter-pill-group button').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('#filter-pill-group button').forEach(b => {
+          b.className = 'px-space-md py-space-xs rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md transition-all whitespace-nowrap';
+        });
+        button.className = 'px-space-md py-space-xs rounded-full bg-primary-container text-on-primary-container font-label-md shadow-sm transition-all flex items-center gap-1.5 whitespace-nowrap';
+      });
+    });
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest mt-space-xl"><div class="max-w-7xl mx-auto px-margin py-space-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-space-lg"><div class="flex flex-col gap-space-xs"><div class="flex items-center gap-space-sm"><div class="w-7 h-7 rounded-full bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary-container text-[16px]">directions_transit</span></div><span class="font-headline-sm text-headline-sm font-bold text-on-surface">Raasta Bhopal</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">Unified intelligent transit network &amp; lakeside exploration portal for the Smart City of Bhopal (BRTS, Metro, City Buses).</p></div><div class="flex flex-wrap items-center gap-space-md"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="plan" href="#">Transit Planner</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="live-trip" href="#">Live Radar</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="explore" href="#">Bhopal Landmarks</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="ask" href="#">Transit AI Help</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="login" href="#">Portal Login</a></div><div class="flex flex-col md:items-end gap-1"><span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Bhopal Helpline: 1800-233-0014</span><span class="font-body-sm text-body-sm text-on-surface-variant">© 2025 Bhopal Smart City Development Corp.</span></div></div></footer></body></html>

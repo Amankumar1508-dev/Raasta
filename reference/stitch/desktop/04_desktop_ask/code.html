@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>Raasta Bhopal Smart Transit</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-error-container":"#ffdad6","on-surface":"#dfe0fe","error-container":"#93000a","surface-dim":"#0f1227","on-error":"#690005","secondary-fixed-dim":"#c1c4e7","on-secondary-fixed-variant":"#414561","surface-container":"#1b1e34","error":"#ffb4ab","on-tertiary-fixed":"#22005d","on-tertiary":"#3a0093","secondary":"#c1c4e7","surface-container-high":"#26283f","surface-bright":"#35384f","on-primary-container":"#f2eeff","surface-container-highest":"#30334a","secondary-fixed":"#dee0ff","inverse-on-surface":"#2c2f45","on-primary":"#23099d","background":"#0f1227","tertiary":"#cfbdff","secondary-container":"#434764","inverse-surface":"#dfe0fe","on-primary-fixed-variant":"#3b2fb3","tertiary-container":"#7951de","on-tertiary-fixed-variant":"#5221b5","on-secondary-fixed":"#161a33","tertiary-fixed-dim":"#cfbdff","inverse-primary":"#544bcb","surface-container-lowest":"#090c21","surface":"#0f1227","primary-fixed":"#e3dfff","on-primary-fixed":"#120068","on-background":"#dfe0fe","outline":"#918f9f","surface-tint":"#c4c0ff","on-tertiary-container":"#f5edff","on-secondary":"#2b2f4a","on-surface-variant":"#c8c4d6","outline-variant":"#474554","primary-container":"#635bdb","primary-fixed-dim":"#c4c0ff","primary":"#c4c0ff","surface-container-low":"#171a2f","on-secondary-container":"#b3b6d8","tertiary-fixed":"#e8ddff","surface-variant":"#30334a"},borderRadius:{DEFAULT:"1rem",lg:"2rem",xl:"3rem",full:"9999px"},spacing:{"space-xl":"2rem","space-xs":"0.25rem",margin:"1.25rem","space-lg":"1.5rem",gutter:"1rem","space-md":"1rem","space-sm":"0.5rem"},fontFamily:{"display-mobile":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"]},fontSize:{"display-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-lg":["14px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"headline-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.02em",fontWeight:"600"}],"label-sm":["10px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"700"}],"display-lg":["36px",{lineHeight:"44px",letterSpacing:"-0.03em",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-7xl mx-auto px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><a class="flex items-center gap-space-sm group" data-path="landing" href="#"><div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center shadow-[0_8px_24px_rgba(99,91,219,0.45)] group-hover:scale-105 transition-transform"><span class="material-symbols-outlined text-on-primary-container text-[22px]">near_me</span></div><div class="flex flex-col"><span class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface leading-none">Raasta</span><span class="font-label-sm text-label-sm tracking-widest text-primary font-bold uppercase mt-1">BHOPAL TRANSIT</span></div></a></div><nav class="hidden lg:flex items-center gap-space-xs p-1.5 rounded-full bg-surface-container-low" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-full text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="plan" href="#">Plan</a><a class="px-space-md py-space-sm rounded-full text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="explore" href="#">Explore</a><a aria-current="page" class="px-space-md py-space-sm rounded-full transition-all flex items-center gap-1.5 bg-primary-container text-on-primary-container font-headline-sm" data-path="ask" href="#">Ask Transit<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span></a><a class="px-space-md py-space-sm rounded-full text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="trips-and-me" href="#">Trips &amp; Me</a></nav><div class="flex items-center gap-space-sm"><div class="flex items-center p-1 rounded-full bg-surface-container-low"><button class="px-space-sm py-1 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm uppercase font-bold" type="button">EN</button><button class="px-space-sm py-1 rounded-full text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm uppercase font-bold transition-colors" type="button">HI</button></div><div class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[18px]">dark_mode</span></div><a class="flex items-center gap-space-xs pl-space-xs pr-space-md py-1 rounded-full bg-surface-container-high hover:bg-surface-container-highest transition-colors" data-path="trips-and-me" href="#"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="hidden sm:inline font-label-md text-label-md text-on-surface">Rider</span></a></div></div></header><main class="w-full pt-20 flex-1 bg-surface"><div class="flex flex-col w-full">
+<div class="max-w-7xl mx-auto w-full px-margin py-space-lg">
+<!-- Top Metadata / Context Ribbon -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm mb-space-lg">
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-container text-on-primary-container shadow-md">
+<span class="material-symbols-outlined text-[18px]">neurology</span>
+</span>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md uppercase tracking-wider text-primary font-bold">Neural Transit Engine v3.4</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+<span class="font-label-sm text-label-sm text-secondary">Bhopal BRTS • Orange Metro • City Red Bus Sync</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+          Live GPS Feeds: 418 Vehicles Tracked
+        </span>
+</div>
+</div>
+<!-- Main Asymmetric Split Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left Panel: 620px Desktop Equivalent (7 cols in 12-grid) -->
+<section class="lg:col-span-7 flex flex-col bg-surface-container-low rounded-lg p-space-md lg:p-space-lg shadow-xl shadow-surface-container-lowest/60">
+<!-- Dialogue Header -->
+<div class="flex items-start justify-between pb-space-md mb-space-md">
+<div>
+<div class="flex items-center gap-2">
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">Ask Raasta</h1>
+<span class="px-2 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-label-sm text-label-sm">AI Copilot</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">AI Transit &amp; Local Discovery Assistant for Bhopal</p>
+</div>
+<button class="group flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors text-on-surface-variant hover:text-on-surface" id="clearChatBtn" type="button">
+<span class="material-symbols-outlined text-[18px] group-hover:rotate-45 transition-transform">restart_alt</span>
+<span class="font-label-md text-label-md">Clear</span>
+</button>
+</div>
+<!-- Chat Dialogue Stream -->
+<div class="flex flex-col gap-space-md max-h-[580px] overflow-y-auto pr-2 pb-2" id="chatStream">
+<!-- Assistant Message 1 -->
+<div class="flex items-start gap-space-sm max-w-[88%]">
+<div class="w-9 h-9 rounded-full bg-primary-container flex-shrink-0 flex items-center justify-center text-on-primary-container shadow-md">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="p-space-md rounded-2xl bg-surface-container-high text-on-surface shadow-sm">
+<p class="font-body-md text-body-md leading-relaxed">
+                  Hello! Where would you like to travel today, or what is your transit budget in Bhopal?
+                </p>
+</div>
+<span class="font-label-sm text-label-sm text-outline px-2">Raasta AI • 05:42 PM</span>
+</div>
+</div>
+<!-- User Bubble -->
+<div class="flex items-end justify-end gap-space-sm self-end max-w-[84%]">
+<div class="flex flex-col items-end gap-1">
+<div class="p-space-md rounded-2xl bg-primary-container text-on-primary-container shadow-[0_8px_24px_rgba(99,91,219,0.35)]">
+<p class="font-body-md text-body-md leading-relaxed font-medium">
+                  Cheapest way to spend an evening by the water with friends under ₹100?
+                </p>
+</div>
+<span class="font-label-sm text-label-sm text-outline px-2">You • 05:43 PM</span>
+</div>
+<div class="w-9 h-9 rounded-full bg-secondary-container flex-shrink-0 flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+</div>
+<!-- Assistant Response 2 with Curvy Place Card -->
+<div class="flex items-start gap-space-sm max-w-[94%]">
+<div class="w-9 h-9 rounded-full bg-primary-container flex-shrink-0 flex items-center justify-center text-on-primary-container shadow-md">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span>
+</div>
+<div class="flex flex-col gap-space-sm w-full">
+<div class="p-space-md rounded-2xl bg-surface-container-high text-on-surface shadow-sm flex flex-col gap-space-sm">
+<p class="font-body-md text-body-md leading-relaxed">
+                  I recommend <strong class="text-primary font-bold">Upper Lake Boat Club and VIP Road</strong>! You can take the Orange Line Metro to Subhash Nagar, then switch to BRTS TR-1 bus directly to the promenade.
+                </p>
+<!-- Embedded Curvy Place Card -->
+<div class="mt-1 rounded-2xl bg-surface-container p-space-md shadow-md flex flex-col sm:flex-row items-stretch gap-space-md">
+<div class="relative w-full sm:w-44 h-32 sm:h-auto rounded-xl overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Scenic twilight view of Upper Lake Bhojtal in Bhopal India, historic stone pavilion, tranquil calm shimmering waters reflecting indigo sunset lights, silhouettes of pedal boats, and a distant brightly lit VIP Road promenade under deep purple night sky, captured with soft atmospheric long-exposure photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVQuGm6kNFmk_Z5Hh6bppYXewCf1WvzzXs9EKljlP0NMuNTgvMJelOvwdKgg8XR9ZbJ3H8JlnkmqKTGvUmCGnsY5ZH06ihX9gfy2eIlh--0YAcuJdecSZPpS7fJgI6vKuj-3R_z_cnJdKE18DG6Lznu_5MFIt_RXXasEtGZRoxeE6aOBDYOTplUWPsB32CUjnpt4MNLvISphE0guxnXkAx5Sz5Uh-PylU95tItFqaR"/>
+<div class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-surface-container-lowest/80 backdrop-blur-md text-on-surface font-label-sm text-label-sm">
+                      Lakeside
+                    </div>
+</div>
+<div class="flex flex-col justify-between flex-1 gap-space-xs">
+<div>
+<div class="flex items-start justify-between gap-1">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface leading-snug">Upper Lake (Bhojtal)</h2>
+<span class="flex items-center text-tertiary font-label-md text-label-md gap-0.5">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                          4.8
+                        </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">Boat Club, VIP Road lakeside promenade</p>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs my-1">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm font-semibold">
+                        Entry Free
+                      </span>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container/40 text-primary font-label-sm text-label-sm font-bold">
+                        ₹25 Transit Fare
+                      </span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">
+                        34 mins total
+                      </span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-secondary">Ideal for group tea &amp; sunsets</span>
+<a class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary text-on-primary font-label-md text-label-md font-bold shadow-md hover:scale-105 transition-transform" data-path="plan" href="#">
+<span>Plan route</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-outline px-2">Verified with Bhopal Smart City GTFS • Just now</span>
+</div>
+</div>
+</div>
+<!-- Suggested Query Chips -->
+<div class="mt-space-md pt-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold block mb-2">Popular queries right now</span>
+<div class="flex flex-wrap items-center gap-2">
+<button class="query-chip px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px] text-primary">search</span>
+              Cheap places for kids?
+            </button>
+<button class="query-chip px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px] text-primary">schedule</span>
+              Last bus to Lalghati?
+            </button>
+<button class="query-chip px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px] text-primary">subway</span>
+              Metro timings tonight?
+            </button>
+<button class="query-chip px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px] text-primary">directions_bus</span>
+              Bhopal Junction to MANIT
+            </button>
+</div>
+</div>
+<!-- Input Container -->
+<div class="mt-space-md pt-space-xs">
+<form class="flex items-center gap-space-sm p-1.5 pl-space-md rounded-3xl bg-surface-container shadow-inner" id="chatForm">
+<button class="w-9 h-9 rounded-full flex items-center justify-center text-outline hover:text-on-surface transition-colors flex-shrink-0" title="Attach location or route photo" type="button">
+<span class="material-symbols-outlined text-[20px]">attach_file</span>
+</button>
+<input class="w-full bg-transparent text-on-surface placeholder:text-outline text-body-md font-body-md focus:outline-none" id="chatInput" placeholder="Ask anything in English about Bhopal transit, stops, or places..." type="text"/>
+<button class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-[0_8px_24px_rgba(99,91,219,0.45)] hover:scale-105 active:scale-95 transition-all flex-shrink-0" id="micBtn" title="Voice transit search" type="button">
+<span class="material-symbols-outlined text-[22px]">mic</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition-all flex-shrink-0" title="Send message" type="submit">
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</form>
+<div class="flex items-center justify-between px-3 mt-1.5">
+<span class="font-label-sm text-label-sm text-outline">Press Enter to send • Instant Multimodal calculation</span>
+<span class="font-label-sm text-label-sm text-secondary">Fare accuracy 99.8%</span>
+</div>
+</div>
+</section>
+<!-- Right Panel: 540px Desktop Equivalent (5 cols in 12-grid) -->
+<aside class="lg:col-span-5 flex flex-col gap-space-md">
+<!-- Curvy Card: Transit Context & Route Map -->
+<div class="rounded-lg bg-surface-container-low p-space-md lg:p-space-lg shadow-xl shadow-surface-container-lowest/60 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">map</span>
+</span>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Transit Context &amp; Route Map</h2>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold uppercase">
+              Live Preview
+            </span>
+</div>
+<!-- Weather & Lake Breeze Status Pill -->
+<div class="flex items-center justify-between p-3 rounded-2xl bg-surface-container text-on-surface shadow-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[22px]">air</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">24°C • Pleasant breeze at Lake View</span>
+<span class="font-body-sm text-body-sm text-secondary">Sunset expected at 06:14 PM • High promenade crowd</span>
+</div>
+</div>
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-primary-container/40 text-on-primary-container font-label-sm text-label-sm">
+              Optimal
+            </span>
+</div>
+<!-- Mini Interactive Map -->
+<div class="relative w-full rounded-2xl overflow-hidden shadow-lg bg-surface-container-lowest">
+<div class="w-full h-56 bg-cover bg-center" data-location="Bhopal Upper Lake VIP Road" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBpfDOT3Zu6tjcv6AYHBvfe4T7r1AZHFq_59i0EyuxflUFkQYP1BkEGemUBOqflyNbfxy8PUD0sZM2yGjbd-GA-hyGJE_IUXuupr_nk5VdNADBt-qqMFrg0fyXNCwx1gZeFh-tbnF2DI-4jnuPROmh9ob1hud8AUFGkuMs-QVqWkHOvbDCjkv278iQboH3Mj43_8MHp1lne8anqquWYqfXSrxXkfDiPLc5p1Srv6sAL');"></div>
+<!-- Map Overlay Controls -->
+<div class="absolute inset-x-0 bottom-0 p-space-sm bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/80 to-transparent flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface uppercase tracking-wider">Subhash Nagar → VIP Road</span>
+</div>
+<a class="px-3 py-1 rounded-full bg-primary-container hover:bg-primary-container/80 text-on-primary-container font-label-sm text-label-sm font-semibold transition-colors flex items-center gap-1" data-path="live-trip" href="#">
+<span class="material-symbols-outlined text-[14px]">radar</span>
+                Track Live
+              </a>
+</div>
+<!-- Floating Badge On Map -->
+<div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-surface-container-lowest/85 backdrop-blur-md text-on-surface font-label-sm text-label-sm flex items-center gap-1.5 shadow-md">
+<span class="material-symbols-outlined text-[14px] text-tertiary">alt_route</span>
+<span>Metro + BRTS TR-1 (34 min)</span>
+</div>
+</div>
+<!-- Route Step Indicator Breakdown -->
+<div class="p-space-md rounded-2xl bg-surface-container flex flex-col gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Suggested Multimodal Legs</span>
+<!-- Step 1 -->
+<div class="flex items-start gap-space-sm">
+<div class="flex flex-col items-center">
+<div class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm text-label-sm font-bold">1</div>
+<div class="w-0.5 h-7 bg-surface-container-highest my-0.5"></div>
+</div>
+<div class="flex-1 pb-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold text-on-surface">Orange Line Metro</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">₹15 • 12m</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Board at MP Nagar • Alight at Subhash Nagar</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex items-start gap-space-sm">
+<div class="flex flex-col items-center">
+<div class="w-6 h-6 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-label-sm text-label-sm font-bold">2</div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold text-on-surface">BRTS TR-1 Red Bus</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">₹10 • 16m</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Board at Subhash Gate • Direct stop at VIP Road Lake View</p>
+</div>
+</div>
+</div>
+<!-- Live Fare Comparison Breakdown Card -->
+<div class="p-space-md rounded-2xl bg-surface-container-high shadow-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Smart City Fare Comparison</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-bold">
+                83% Cheaper
+              </span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm pt-1">
+<!-- Raasta Public Route -->
+<div class="p-3 rounded-xl bg-surface-container flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]">directions_transit</span>
+<span class="font-label-sm text-label-sm font-bold uppercase">Raasta Multimodal</span>
+</div>
+<span class="font-display-mobile text-display-mobile font-bold text-on-surface mt-1 block leading-none">₹25</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary mt-2">Zero surge pricing</span>
+</div>
+<!-- Direct Cab -->
+<div class="p-3 rounded-xl bg-surface-container/60 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">local_taxi</span>
+<span class="font-label-sm text-label-sm uppercase font-semibold">Direct Cab / Auto</span>
+</div>
+<span class="font-display-mobile text-display-mobile font-bold text-on-surface-variant/80 mt-1 block leading-none line-through">₹155</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline mt-2">Estimated peak fare</span>
+</div>
+</div>
+<!-- Savings Banner -->
+<div class="flex items-center justify-between p-2.5 rounded-xl bg-primary-container/25 text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">savings</span>
+<span class="font-label-md text-label-md font-semibold">Net Savings for your group:</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">Saves ₹130</span>
+</div>
+</div>
+<!-- Bottom Micro-actions -->
+<div class="flex items-center justify-between pt-1">
+<a class="text-primary hover:text-on-surface font-label-md text-label-md font-bold flex items-center gap-1 transition-colors" data-path="plan" href="#">
+<span>View full timetable &amp; return buses</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+<button class="text-on-surface-variant hover:text-on-surface p-1 rounded-full transition-colors" title="Bookmark this transit card" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    const chatStream = document.getElementById('chatStream');
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+    const clearBtn = document.getElementById('clearChatBtn');
+    const chips = document.querySelectorAll('.query-chip');
+    const micBtn = document.getElementById('micBtn');
+
+    // Quick chip click handler
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const text = chip.textContent.trim().replace(/^[a-z_]+\s*/i, '');
+        chatInput.value = text;
+        chatInput.focus();
+      });
+    });
+
+    // Form submission simulation
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const query = chatInput.value.trim();
+      if (!query) return;
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      // Append user query bubble
+      const userHtml = `
+        <div class="flex items-end justify-end gap-space-sm self-end max-w-[84%] animate-fade-in">
+          <div class="flex flex-col items-end gap-1">
+            <div class="p-space-md rounded-2xl bg-primary-container text-on-primary-container shadow-[0_8px_24px_rgba(99,91,219,0.35)]">
+              <p class="font-body-md text-body-md leading-relaxed font-medium">
+                ${escapeHtml(query)}
+              </p>
+            </div>
+            <span class="font-label-sm text-label-sm text-outline px-2">You &bull; ${timeStr}</span>
+          </div>
+          <div class="w-9 h-9 rounded-full bg-secondary-container flex-shrink-0 flex items-center justify-center text-on-secondary-container">
+            <span class="material-symbols-outlined text-[18px]">person</span>
+          </div>
+        </div>
+      `;
+      chatStream.insertAdjacentHTML('beforeend', userHtml);
+      chatInput.value = '';
+      chatStream.scrollTop = chatStream.scrollHeight;
+
+      // Simulate Assistant Response after brief typing pause
+      setTimeout(() => {
+        let answer = "Checking live schedules across Bhopal Smart Bus TR-1, TR-4, and the Orange Metro Line...";
+        const qLower = query.toLowerCase();
+        if (qLower.includes('lalghati')) {
+          answer = "The last BRTS TR-2 bus to Lalghati departs Nadra Bus Stand at 10:45 PM tonight. Fare is &#8377;18.";
+        } else if (qLower.includes('manit')) {
+          answer = "From Bhopal Junction, board City Bus Route 116 to Mata Mandir square, then take an e-rickshaw (&#8377;10) right to the MANIT campus main gate.";
+        } else if (qLower.includes('metro')) {
+          answer = "Orange Line Metro operates from Subhash Nagar to AIIMS until 10:00 PM today with trains every 8 minutes.";
+        } else if (qLower.includes('kids')) {
+          answer = "Regional Science Centre (near Shyamla Hills) and Van Vihar National Park are great budget picks accessible directly by Bus Route 204.";
+        }
+
+        const botHtml = `
+          <div class="flex items-start gap-space-sm max-w-[88%] animate-fade-in">
+            <div class="w-9 h-9 rounded-full bg-primary-container flex-shrink-0 flex items-center justify-center text-on-primary-container shadow-md">
+              <span class="material-symbols-outlined text-[18px]">smart_toy</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="p-space-md rounded-2xl bg-surface-container-high text-on-surface shadow-sm">
+                <p class="font-body-md text-body-md leading-relaxed">
+                  ${answer}
+                </p>
+              </div>
+              <span class="font-label-sm text-label-sm text-outline px-2">Raasta AI &bull; ${timeStr}</span>
+            </div>
+          </div>
+        `;
+        chatStream.insertAdjacentHTML('beforeend', botHtml);
+        chatStream.scrollTop = chatStream.scrollHeight;
+      }, 550);
+    });
+
+    // Clear chat simulation
+    clearBtn.addEventListener('click', () => {
+      chatStream.innerHTML = `
+        <div class="flex items-start gap-space-sm max-w-[88%]">
+          <div class="w-9 h-9 rounded-full bg-primary-container flex-shrink-0 flex items-center justify-center text-on-primary-container shadow-md">
+            <span class="material-symbols-outlined text-[18px]">smart_toy</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="p-space-md rounded-2xl bg-surface-container-high text-on-surface shadow-sm">
+              <p class="font-body-md text-body-md leading-relaxed">
+                Chat cleared. Where would you like to travel in Bhopal, or what is your transit budget today?
+              </p>
+            </div>
+            <span class="font-label-sm text-label-sm text-outline px-2">Raasta AI &bull; Just now</span>
+          </div>
+        </div>
+      `;
+    });
+
+    // Mic button feedback micro-interaction
+    let isListening = false;
+    micBtn.addEventListener('click', () => {
+      isListening = !isListening;
+      if (isListening) {
+        micBtn.classList.add('bg-tertiary-container', 'animate-pulse');
+        chatInput.placeholder = "Listening in English... say your destination in Bhopal...";
+      } else {
+        micBtn.classList.remove('bg-tertiary-container', 'animate-pulse');
+        chatInput.placeholder = "Ask anything in English about Bhopal transit, stops, or places...";
+      }
+    });
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>'"]/g, 
+        tag => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          "'": '&#39;',
+          '"': '&quot;'
+        }[tag] || tag)
+      );
+    }
+  })();
+</script></main><footer class="w-full bg-surface-container-lowest mt-space-xl"><div class="max-w-7xl mx-auto px-margin py-space-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-space-lg"><div class="flex flex-col gap-space-xs"><div class="flex items-center gap-space-sm"><div class="w-7 h-7 rounded-full bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary-container text-[16px]">directions_transit</span></div><span class="font-headline-sm text-headline-sm font-bold text-on-surface">Raasta Bhopal</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">Unified intelligent transit network &amp; lakeside exploration portal for the Smart City of Bhopal (BRTS, Metro, City Buses).</p></div><div class="flex flex-wrap items-center gap-space-md"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="plan" href="#">Transit Planner</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="live-trip" href="#">Live Radar</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="explore" href="#">Bhopal Landmarks</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="ask" href="#">Transit AI Help</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="login" href="#">Portal Login</a></div><div class="flex flex-col md:items-end gap-1"><span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Bhopal Helpline: 1800-233-0014</span><span class="font-body-sm text-body-sm text-on-surface-variant">© 2025 Bhopal Smart City Development Corp.</span></div></div></footer></body></html>

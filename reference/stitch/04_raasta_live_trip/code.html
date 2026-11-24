@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-surface": "#161a33", "secondary": "#683ecc", "outline-variant": "#c8c4d6", "surface-container-highest": "#dee0ff", "on-secondary-fixed-variant": "#5221b5", "tertiary-container": "#6b6b7f", "on-tertiary-fixed-variant": "#454558", "surface-dim": "#d5d8fb", "on-surface-variant": "#474554", "secondary-fixed": "#e8ddff", "background": "#fbf8ff", "on-tertiary": "#ffffff", "on-primary-fixed": "#120068", "error": "#ba1a1a", "inverse-surface": "#2b2f4a", "inverse-on-surface": "#f0efff", "on-tertiary-fixed": "#1a1a2b", "error-container": "#ffdad6", "surface-container": "#edecff", "on-background": "#161a33", "surface-container-high": "#e6e6ff", "tertiary-fixed-dim": "#c6c4db", "on-error-container": "#93000a", "secondary-fixed-dim": "#cfbdff", "on-secondary-container": "#fffbff", "surface-bright": "#fbf8ff", "primary": "#4a40c1", "on-primary-container": "#f2eeff", "outline": "#777585", "tertiary": "#535366", "primary-container": "#635bdb", "on-primary-fixed-variant": "#3b2fb3", "on-error": "#ffffff", "surface-variant": "#dee0ff", "tertiary-fixed": "#e2e0f8", "secondary-container": "#8159e6", "surface": "#fbf8ff", "surface-tint": "#544bcb", "on-secondary": "#ffffff", "on-secondary-fixed": "#22005d", "primary-fixed": "#e3dfff", "on-tertiary-container": "#f0eeff", "surface-container-lowest": "#ffffff", "on-primary": "#ffffff", "primary-fixed-dim": "#c4c0ff", "inverse-primary": "#c4c0ff", "surface-container-low": "#f4f2ff" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: { "space-sm": "0.5rem", "gutter": "1rem", "space-xs": "0.25rem", "margin": "1.25rem", "space-lg": "1.5rem", "space-md": "1rem", "margin-mobile": "1rem", "space-xl": "2rem", "gutter-mobile": "0.75rem" }, fontFamily: { "body-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"] }, fontSize: { "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-lg": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.03em", "fontWeight": "800" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-fixed"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(23,27,53,0.04)] pt-safe"><div class="h-16 max-w-[480px] mx-auto px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Back" class="w-11 h-11 -ml-2 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none">Live Trip</span><span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider leading-none mt-0.5">Raasta</span></div></div><div class="flex items-center gap-space-sm"><span class="px-2 py-1 rounded-full bg-surface-container-high text-primary font-label-md text-label-md font-semibold select-none">EN</span><button aria-label="Theme Switcher" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[18px]">light_mode</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col flex-1 w-full max-w-[480px] mx-auto px-gutter pt-16 pb-safe bg-surface relative"><div class="flex flex-col w-full relative select-none">
+<!-- Top 60% Map Canvas Container -->
+<div class="relative w-full h-[380px] overflow-hidden rounded-b-xl bg-surface-container-high">
+<!-- Static Map Asset Background -->
+<div class="w-full h-full bg-cover bg-center" data-location="Bhopal Lalghati VIP Road, India" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAoNfgl_8dd60Nw9vDizmyMY6rqT-1zp3V-L1G8MgkZAu6hIcsQ9_zd_msS_wn3lMB3lvgS0_L32g8zxDhOIcZGLU94U2QyX863kD0HjSWNNhwhnlo8dNTnGZyg-z1JNSzoG_eQAP1C69zt1Dt63OpWNjUcQSW09fnEq6XPTq8_ZyqMIYIx_CrAR5Sz_2SDB4WXZQQAGZDleFrrLzDuKSetEYb0kU4alI3Sbh_y7jlP');"></div>
+<!-- Map Soft Tonal Scrim for Day Clarity -->
+<div class="absolute inset-0 bg-gradient-to-b from-surface/40 via-transparent to-surface/80 pointer-events-none"></div>
+<!-- SVG Route Path Overlay with Dynamic Transit Progress & Glow -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" fill="none" viewbox="0 0 390 380">
+<!-- Glow Underlay -->
+<path d="M 40 40 C 110 80, 160 140, 210 200 C 255 250, 305 285, 360 320" opacity="0.6" stroke="#c4c0ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"></path>
+<!-- Inactive Base Route Line -->
+<path d="M 40 40 C 110 80, 160 140, 210 200 C 255 250, 305 285, 360 320" stroke="#dee0ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path>
+<!-- Active Passed Route Progress (Indigo Gradient) -->
+<path d="M 40 40 C 110 80, 160 140, 210 200" stroke="url(#routeGradient)" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path>
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="routeGradient" x1="40" x2="210" y1="40" y2="200">
+<stop stop-color="#4a40c1"></stop>
+<stop offset="1" stop-color="#8159e6"></stop>
+</lineargradient>
+</defs>
+<!-- Passed Stop Anchor -->
+<circle cx="85" cy="72" fill="#ffffff" r="5" stroke="#4a40c1" stroke-width="3"></circle>
+<!-- Current Stop Anchor -->
+<circle cx="160" cy="148" fill="#635bdb" r="5"></circle>
+<!-- Target Destination Stop (Lalghati) -->
+<circle cx="280" cy="265" fill="#ffffff" r="7" stroke="#683ecc" stroke-width="4"></circle>
+</svg>
+<!-- Floating Live Vehicle Pin & User Aura Tracker -->
+<div class="absolute top-[182px] left-[192px] -translate-x-1/2 -translate-y-1/2 pointer-events-none flex items-center justify-center">
+<!-- Outer Pulsing Aura -->
+<div class="absolute w-14 h-14 rounded-full bg-primary/20 animate-ping"></div>
+<!-- Ambient Glow Ring -->
+<div class="absolute w-10 h-10 rounded-full bg-primary-container/30 blur-[2px]"></div>
+<!-- User / Bus Tracker Badge -->
+<div class="relative w-9 h-9 rounded-full bg-gradient-to-tr from-primary to-secondary shadow-lg flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">directions_bus</span>
+</div>
+<!-- Tooltip indicator tag -->
+<div class="absolute -top-7 px-2 py-0.5 rounded-full bg-inverse-surface/90 backdrop-blur-md shadow-md text-inverse-on-surface font-label-sm text-label-sm whitespace-nowrap flex items-center gap-1">
+<span>Bus 204</span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#2FBF71]"></span>
+</div>
+</div>
+<!-- Top Floating Alert Pill (Active Trip • On Time) -->
+<div class="absolute top-4 inset-x-0 flex justify-center px-gutter pointer-events-auto">
+<div class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_4px_20px_-2px_rgba(23,27,53,0.12)]">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2FBF71] opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#2FBF71]"></span>
+</span>
+<span class="font-label-lg text-label-lg text-on-surface tracking-tight">Active Trip</span>
+<span class="text-outline-variant text-[12px] leading-none">•</span>
+<span class="font-label-md text-label-md text-[#2FBF71] font-bold">On Time</span>
+</div>
+</div>
+<!-- Map Quick Recenter Action Tool -->
+<button aria-label="Recenter live location" class="absolute bottom-12 right-4 w-11 h-11 rounded-full bg-surface-container-lowest text-primary shadow-md flex items-center justify-center hover:bg-surface-container-low transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">my_location</span>
+</button>
+</div>
+<!-- Rounded Bottom Sheet Overlapping the Map -->
+<div class="relative -mt-8 w-full bg-surface-container-lowest rounded-t-[32px] shadow-[0_-8px_32px_rgba(23,27,53,0.08)] px-6 pt-5 pb-8 flex flex-col gap-5 z-10">
+<!-- Decorative Drag Handle Bar -->
+<div class="w-10 h-1.5 rounded-full bg-surface-container-highest mx-auto"></div>
+<!-- Alighting Header Section -->
+<div class="flex flex-col">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm uppercase">Alight Next</span>
+<span class="font-label-md text-label-md text-tertiary">Route TR-1</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-low text-primary font-label-md text-label-md font-bold tracking-tight">Stop #14</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight mt-1.5">Next: Get off at Lalghati</h2>
+<p class="font-body-md text-body-md text-tertiary mt-0.5">After 4 more stops (approx 8 min)</p>
+</div>
+<!-- Linear Transit Progress Bar with Multi-tier Node Markers -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center font-label-sm text-label-sm text-on-surface-variant font-semibold">
+<span>Journey Progress</span>
+<span class="text-primary font-bold">65% Completed</span>
+</div>
+<div class="relative w-full h-3 bg-surface-container-high rounded-full overflow-hidden p-0.5">
+<div class="h-full rounded-full bg-gradient-to-r from-primary to-secondary-container transition-all duration-700 ease-out" style="width: 65%;"></div>
+</div>
+</div>
+<!-- Compact Step Checklist Showing Upcoming Stops -->
+<div class="bg-surface-container-low rounded-2xl p-4 flex flex-col gap-3">
+<!-- Item 1: Passed -->
+<div class="flex items-center justify-between opacity-65">
+<div class="flex items-center gap-3">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface line-through decoration-outline">VIP Road</span>
+<span class="font-label-sm text-label-sm text-outline">Passed 3m ago</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Passed</span>
+</div>
+<!-- Connector line -->
+<div class="w-0.5 h-3 bg-surface-container-highest ml-3"></div>
+<!-- Item 2: Current Stop -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">directions_bus</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Kohefiza</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Current stop • Doors opening</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Now</span>
+</div>
+<!-- Connector line -->
+<div class="w-0.5 h-3 bg-surface-container-highest ml-3"></div>
+<!-- Item 3: Target Stop -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-6 h-6 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">flag</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Lalghati</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Prepare to alight</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-[#2FBF71] font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px]">notifications_active</span>
+<span>8 min</span>
+</div>
+</div>
+</div>
+<!-- Action Pill Buttons Row -->
+<div class="flex items-center gap-2">
+<button class="flex-1 py-2.5 px-3 rounded-full bg-surface-container-low text-primary font-label-md text-label-md font-semibold text-center hover:bg-surface-container-high transition-colors active:scale-95 flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">wrong_location</span>
+<span>I missed it</span>
+</button>
+<button class="flex-1 py-2.5 px-3 rounded-full bg-surface-container-low text-primary font-label-md text-label-md font-semibold text-center hover:bg-surface-container-high transition-colors active:scale-95 flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">alt_route</span>
+<span>Change plan</span>
+</button>
+<button class="flex-1 py-2.5 px-3 rounded-full bg-surface-container-low text-primary font-label-md text-label-md font-semibold text-center hover:bg-surface-container-high transition-colors active:scale-95 flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">add_location_alt</span>
+<span>Add a stop</span>
+</button>
+</div>
+<!-- Main Action Button: Electric Indigo Gradient -->
+<button class="w-full py-3.5 rounded-full bg-gradient-to-r from-primary to-secondary-container text-on-primary font-label-lg text-label-lg font-semibold shadow-[0_8px_24px_-4px_rgba(99,91,219,0.35)] hover:shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2" id="end-trip-btn">
+<span class="material-symbols-outlined text-[20px]">cancel</span>
+<span>End trip</span>
+</button>
+</div>
+</div>
+<script>
+  // Simple micro-interaction for Trip Completion confirmation feedback
+  const endTripBtn = document.getElementById('end-trip-btn');
+  if (endTripBtn) {
+    endTripBtn.addEventListener('click', () => {
+      const confirmed = window.confirm("Are you sure you want to conclude your active journey?");
+      if (confirmed) {
+        endTripBtn.innerText = "Trip Concluded";
+        endTripBtn.classList.replace('from-primary', 'from-tertiary');
+        endTripBtn.classList.replace('to-secondary-container', 'to-tertiary-container');
+      }
+    });
+  }
+</script></main></body></html>

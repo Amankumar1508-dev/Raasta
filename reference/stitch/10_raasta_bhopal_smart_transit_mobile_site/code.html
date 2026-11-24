@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>Raasta (रास्ता) - Onboarding</title>
+<!-- Google Fonts: Plus Jakarta Sans & Noto Sans Devanagari -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 with Forms & Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
+            hindi: ['"Noto Sans Devanagari"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              indigo: '#635BDB',
+              purple: '#8A63F0',
+              deep: '#0E1126',
+              darkNavy: '#090C21',
+              muted: '#A3A7BD',
+              offwhite: '#F8F9FC'
+            }
+          },
+          boxShadow: {
+            'indigo-glow': '0 8px 24px rgba(99, 91, 219, 0.45)',
+            'pill-glow': '0 0 16px rgba(138, 99, 240, 0.3)'
+          }
+        }
+      }
+    };
+  </script>
+<!-- BEGIN: Custom Layout & Glassmorphism Styles -->
+<style data-purpose="custom-styling">
+    body {
+      background-color: #050711;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Gradient overlay calibrated to transition smoothly over Bhopal Upper Lake imagery */
+    .bg-twilight-gradient {
+      background: linear-gradient(
+        180deg,
+        rgba(9, 12, 33, 0.22) 0%,
+        rgba(9, 12, 33, 0.45) 30%,
+        rgba(14, 17, 38, 0.85) 58%,
+        rgba(9, 12, 33, 0.98) 82%,
+        #090C21 100%
+      );
+    }
+
+    /* Glass pill with crisp specular highlight border */
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .cta-gradient {
+      background: linear-gradient(135deg, #635BDB 0%, #8A63F0 100%);
+    }
+
+    .pill-active-indicator {
+      background: linear-gradient(135deg, #635BDB 0%, #8A63F0 100%);
+      box-shadow: 0 0 10px rgba(99, 91, 219, 0.7);
+    }
+  </style>
+<!-- END: Custom Layout & Glassmorphism Styles -->
+</head>
+<body class="flex items-center justify-center min-h-screen p-0 select-none">
+<!-- BEGIN: Mobile Device Frame (390 x 844 iPhone aspect viewport) -->
+<main class="relative w-full min-h-screen overflow-hidden bg-[#090C21] flex flex-col justify-between" data-purpose="mobile-onboarding-screen" id="mobile-container">
+<!-- BEGIN: Background Image & Scenic Twilight Overlay -->
+<div class="absolute inset-0 z-0 overflow-hidden" data-purpose="background-layer"><img alt="Daytime bright scenic photography of Bhopal Upper Lake Bada Talab water" class="w-full h-full object-cover object-center" src="https://lh3.googleusercontent.com/aida/ALJJyrBDzgCFl8PaCoq17J10v7QG-taFk-Vg-voISwAC6dXick3Si0a9wADLdjTMENv38y0TfTAZvzTUkn55P8dyxw1VQdx0ukabcn2BAMT-C1Y9HAOvJEZTwxnXrgTQrLQs7B_fCJJsdrc2TQJ9mrfaPpeRdvoR27wSzCFzbdlpuq-5rLoJDFJrJada0UuJ-SztLGIl4LA80l7QoVizl9sb94gaDlk0dMKn6cxA2aj2XCLV8w"><div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent via-45% to-black/60 pointer-events-none"></div></div>
+<!-- END: Background Image & Scenic Twilight Overlay -->
+<!-- BEGIN: Top Section (Status Bar & Brand Pill) -->
+<header class="relative z-10 w-full pt-3 px-6" data-purpose="screen-header"><nav aria-label="Primary" class="flex items-center justify-between py-2">
+<div class="bg-white/95 backdrop-blur-md border border-[#E2E5F0] shadow-sm px-3.5 py-1.5 rounded-full flex items-center space-x-2"><span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#635BDB] opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#635BDB]"></span></span><span class="text-xs font-bold tracking-wide text-[#171B35]">Raasta</span><span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#EDECFF] text-[#635BDB] border border-[#D5D8EB]">Bhopal</span></div>
+<button aria-label="Toggle language" class="bg-white/95 backdrop-blur-md border border-[#E2E5F0] shadow-sm px-3 py-1.5 rounded-full text-xs font-semibold text-[#171B35] hover:text-[#635BDB] transition-colors duration-200" type="button">EN</button>
+</nav></header>
+<!-- END: Top Section -->
+<!-- BEGIN: Bottom Interaction & Content Area -->
+<section class="relative z-10 w-full px-6 pb-9 pt-6 flex flex-col justify-end bg-white/90 backdrop-blur-md rounded-t-[32px] border-t border-white/40 shadow-[0_-10px_30px_rgba(0,0,0,0.08)] mt-auto" data-purpose="onboarding-content"><!-- Micro-Highlight Feature Pills -->
+<div class="flex flex-col gap-2.5 mb-5" data-purpose="feature-pills">
+<!-- Multi-Modal Modes Pill in Crisp White Card -->
+<div class="inline-flex self-start items-center bg-white border border-[#E2E5F0] shadow-sm px-4 py-1.5 rounded-full text-xs text-[#171B35] font-semibold"><span class="flex items-center gap-1.5 tracking-tight"><span>🚌 Bhopal City Bus</span><span class="text-[#A3A7BD]">•</span><span>🚇 Metro</span><span class="text-[#A3A7BD]">•</span><span>🛺 Shared</span></span></div>
+<!-- Savings Micro-Highlight Badge in Mint Green -->
+<div class="inline-flex self-start items-center bg-[#E8F9F0] border border-[#2FBF71]/30 px-3.5 py-1 rounded-full text-xs text-[#1F8A50] font-semibold shadow-sm">
+<span>⚡ Saves up to ₹130 daily on city commutes</span>
+</div>
+</div>
+<!-- Main Headline with Midnight Navy text & Electric Indigo highlight -->
+<div class="mb-3" data-purpose="headlines">
+<h1 class="text-[30px] leading-[1.18] font-bold text-[#171B35] tracking-tight">
+          Bhopal ghoomo,<br>
+<span class="text-[#635BDB]">
+            smartly.
+          </span>
+</h1>
+</div>
+<!-- Subtext Description in Slate Grey -->
+<p class="text-[15px] leading-relaxed text-[#475569] font-medium mb-8 max-w-[320px]" data-purpose="description-text">Find the cheapest and fastest way to reach anywhere using buses, metro and short rides.</p>
+<!-- Pagination Indicators & Bottom Action Row -->
+<div class="flex items-center justify-between pt-1" data-purpose="action-navigation-row">
+<!-- Three Page Indicators with Electric Indigo Active Indicator -->
+<div aria-label="Onboarding Slides" class="flex items-center space-x-2" role="tablist">
+<!-- Active Dot (Electric Indigo Pill) -->
+<div aria-label="Slide 1" aria-selected="true" class="pill-active-indicator w-7 h-2 rounded-full transition-all duration-300" role="tab"></div>
+<!-- Inactive Dot 2 -->
+<div aria-label="Slide 2" aria-selected="false" class="w-2 h-2 rounded-full bg-[#D5D8EB] transition-all duration-300" role="tab"></div>
+<!-- Inactive Dot 3 -->
+<div aria-label="Slide 3" aria-selected="false" class="w-2 h-2 rounded-full bg-[#D5D8EB] transition-all duration-300" role="tab"></div>
+</div>
+<!-- Action Controls: Skip & Get Started CTA -->
+<div class="flex items-center space-x-4">
+<!-- Skip Button in Slate Grey -->
+<button aria-label="Skip onboarding" class="text-[15px] font-semibold text-[#475569] hover:text-[#171B35] transition-colors duration-200 px-2 py-2" type="button">Skip</button>
+<!-- Pill-shaped CTA Button with Electric Indigo Gradient -->
+<button aria-label="Get Started" class="cta-gradient text-white font-semibold text-[15px] tracking-wide rounded-full px-7 py-3.5 shadow-indigo-glow active:scale-[0.98] transition-transform duration-150 flex items-center space-x-1.5" style="box-shadow: 0 8px 24px rgba(99, 91, 219, 0.35);" type="button">
+<span>Get Started</span>
+<svg class="w-4 h-4 ml-0.5 inline-block text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div></section>
+<!-- END: Bottom Interaction & Content Area -->
+</main>
+<!-- END: Mobile Device Frame -->
+
+
+</body></html>

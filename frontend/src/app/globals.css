@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #fbf8ff;
+  --foreground: #161a33;
+  --surface: #fbf8ff;
+  --surface-container: #ffffff;
+  --surface-container-high: #e6e6ff;
+  --primary: #4a40c1;
+  --primary-container: #635bdb;
+  --secondary: #683ecc;
+  --outline: #e2e0ed;
+  --muted: #474554;
+  --success: #2fbf71;
+}
+
+.dark {
+  --background: #0e1126;
+  --foreground: #dfe0fe;
+  --surface: #0e1126;
+  --surface-container: #1b1e34;
+  --surface-container-high: #26283f;
+  --primary: #c4c0ff;
+  --primary-container: #635bdb;
+  --secondary: #c1c4e7;
+  --outline: #30334a;
+  --muted: #c8c4d6;
+  --success: #2fbf71;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Glassmorphism utility helpers */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(226, 224, 237, 0.8);
+}
+
+.dark .glass-panel {
+  background: rgba(27, 30, 52, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(48, 51, 74, 0.8);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c8c4d6;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #30334a;
+}
