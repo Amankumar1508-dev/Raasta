@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { JourneyResult, RecentSearch } from '../types';
+import { ActiveTripSession, RecentSearch } from '../types';
 
 type Theme = 'light' | 'dark';
 type Language = 'en' | 'hi';
@@ -19,8 +19,8 @@ interface AppContextType {
   savedRouteIds: string[];
   toggleSaveRoute: (id: string) => void;
   isRouteSaved: (id: string) => boolean;
-  activeTrip: JourneyResult | null;
-  setActiveTrip: (trip: JourneyResult | null) => void;
+  activeTrip: ActiveTripSession | null;
+  setActiveTrip: (trip: ActiveTripSession | null) => void;
   recentSearches: RecentSearch[];
   addRecentSearch: (origin: string, destination: string) => void;
   clearRecentSearches: () => void;
@@ -71,7 +71,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>('en');
   const [savedPlaceIds, setSavedPlaceIds] = useState<string[]>(['upper-lake', 'van-vihar']);
   const [savedRouteIds, setSavedRouteIds] = useState<string[]>(['journey-bhanpur-lakeview-cheapest']);
-  const [activeTrip, setActiveTrip] = useState<JourneyResult | null>(null);
+  const [activeTrip, setActiveTrip] = useState<ActiveTripSession | null>(null);
   const [recentSearches, setRecentSearches] = useState<RecentSearch[]>([
     { id: '1', origin: 'Bhanpur', destination: 'Lake View', timestamp: 'Today' },
     { id: '2', origin: 'MP Nagar', destination: 'Van Vihar', timestamp: 'Yesterday' },

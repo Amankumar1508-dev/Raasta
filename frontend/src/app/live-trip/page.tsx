@@ -1,397 +1,94 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { 
-  ArrowLeft, 
-  CheckCircle2, 
-  ShieldAlert, 
-  Phone, 
-  Radio, 
-  Check 
-} from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Circle, LocateFixed, MapPin, Navigation, Radio } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { SAMPLE_JOURNEYS } from '../../data/mockData';
 
 export default function LiveTripPage() {
   const router = useRouter();
   const { activeTrip, setActiveTrip } = useApp();
-  const journey = activeTrip || SAMPLE_JOURNEYS[0];
+  const watchId = useRef<number | null>(null);
+  const [tracking, setTracking] = useState(false);
+  const [locationStatus, setLocationStatus] = useState<'idle' | 'requesting' | 'active' | 'error'>('idle');
+  const [locationError, setLocationError] = useState('');
+  const [hasLocation, setHasLocation] = useState(false);
+  const [showEndDialog, setShowEndDialog] = useState(false);
+  const [showReplanInfo, setShowReplanInfo] = useState(false);
 
-  const [currentStepIndex, setCurrentStepIndex] = useState(1); // Default to on-bus leg
-  const [completedSteps, setCompletedSteps] = useState<number[]>([0]); // Step 0 walk completed
-  const [showEndModal, setShowEndModal] = useState(false);
-  const [showSOSModal, setShowSOSModal] = useState(false);
-  const [showChangePlanModal, setShowChangePlanModal] = useState(false);
+  useEffect(() => () => {
+    if (watchId.current !== null && navigator.geolocation) navigator.geolocation.clearWatch(watchId.current);
+  }, []);
 
-  const steps = journey.legs;
-  const currentLeg = steps[currentStepIndex] || steps[0];
-  const progressPercent = Math.round(((completedSteps.length) / steps.length) * 100);
-
-  const handleStepComplete = (index: number) => {
-    if (!completedSteps.includes(index)) {
-      setCompletedSteps(prev => [...prev, index]);
-      if (index + 1 < steps.length) {
-        setCurrentStepIndex(index + 1);
-      } else {
-        setShowEndModal(true);
-      }
+  const stopTracking = () => {
+    if (watchId.current !== null && navigator.geolocation) {
+      navigator.geolocation.clearWatch(watchId.current);
+      watchId.current = null;
     }
+    setTracking(false);
+    setLocationStatus('idle');
+    setHasLocation(false);
   };
 
-  const handleFinishTrip = () => {
+  const startTracking = () => {
+    if (!navigator.geolocation) {
+      setLocationError('This browser does not support location tracking.');
+      setLocationStatus('error');
+      return;
+    }
+    setLocationError('');
+    setLocationStatus('requesting');
+    const id = navigator.geolocation.watchPosition(
+      () => {
+        setHasLocation(true);
+        setTracking(true);
+        setLocationStatus('active');
+      },
+      (error) => {
+        if (watchId.current !== null) navigator.geolocation.clearWatch(watchId.current);
+        watchId.current = null;
+        setTracking(false);
+        setLocationStatus('error');
+        setLocationError(error.code === error.PERMISSION_DENIED ? 'Location permission was denied. You can continue by marking journey steps manually.' : 'Your location is unavailable. You can continue by marking journey steps manually.');
+      },
+      { enableHighAccuracy: true, maximumAge: 5_000, timeout: 15_000 },
+    );
+    watchId.current = id;
+  };
+
+  const markStepComplete = (index: number) => {
+    if (!activeTrip || activeTrip.completedStepIndexes.includes(index)) return;
+    const completedStepIndexes = [...activeTrip.completedStepIndexes, index].sort((a, b) => a - b);
+    setActiveTrip({
+      ...activeTrip,
+      completedStepIndexes,
+      currentStepIndex: Math.min(index + 1, activeTrip.journey.legs.length - 1),
+    });
+  };
+
+  const endTrip = () => {
+    stopTracking();
     setActiveTrip(null);
     router.push('/trips');
   };
 
+  if (!activeTrip) return <main className="min-h-screen bg-[#fbf8ff] dark:bg-[#0e1126] text-[#161a33] dark:text-[#dfe0fe] p-8"><div className="mx-auto max-w-2xl rounded-[26px] bg-white dark:bg-[#1b1e34] border border-[#e2e0ed] dark:border-[#30334a] p-8 text-center"><h1 className="text-xl font-bold">No active trip</h1><p className="mt-2 text-sm text-[#777585] dark:text-[#918f9f]">Start a trip from current published route results. Active trips stay in this browser session only.</p><button onClick={() => router.push('/plan')} className="mt-5 rounded-full bg-[#4a40c1] px-5 py-2.5 text-sm font-bold text-white">Plan a trip</button></div></main>;
+
+  const steps = activeTrip.journey.legs;
+  const currentLeg = steps[activeTrip.currentStepIndex];
+  const progressPercent = Math.round((activeTrip.completedStepIndexes.length / steps.length) * 100);
+
   return (
     <main className="min-h-screen bg-[#fbf8ff] dark:bg-[#0e1126] text-[#161a33] dark:text-[#dfe0fe] transition-colors pb-24 md:pb-12">
-      {/* Top HUD Header */}
-      <div className="sticky top-0 z-40 backdrop-blur-xl bg-[#fbf8ff]/85 dark:bg-[#0e1126]/85 border-b border-[#e2e0ed] dark:border-[#26283f]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => router.back()}
-              className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#e6e6ff] dark:hover:bg-[#1f2447] text-[#161a33] dark:text-[#dfe0fe] transition-colors"
-              aria-label="Back"
-            >
-              <ArrowLeft className="w-5 h-5" />
-            </button>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#2fbf71] animate-ping" />
-                <h1 className="text-base font-extrabold leading-tight">Live Trip Guide</h1>
-                <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#e6e6ff] text-[#4a40c1] dark:bg-[#26283f] dark:text-[#c4c0ff]">
-                  Step {currentStepIndex + 1} of {steps.length}
-                </span>
-              </div>
-              <p className="text-xs text-[#777585] dark:text-[#918f9f] truncate max-w-[200px] sm:max-w-xs">
-                {journey.title}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setShowSOSModal(true)}
-              className="px-3 py-1.5 rounded-full bg-[#ffdad6] text-[#ba1a1a] hover:bg-[#ffdad6]/80 text-xs font-bold transition-colors flex items-center gap-1 shadow-2xs"
-            >
-              <ShieldAlert className="w-3.5 h-3.5" />
-              <span>SOS Helpline</span>
-            </button>
-            <button
-              onClick={() => setShowEndModal(true)}
-              className="px-3.5 py-1.5 rounded-full border border-[#e2e0ed] dark:border-[#30334a] text-xs font-semibold hover:bg-black/5 dark:hover:bg-white/5"
-            >
-              End Trip
-            </button>
-          </div>
-        </div>
-      </div>
-
+      <div className="sticky top-0 z-40 backdrop-blur-xl bg-[#fbf8ff]/85 dark:bg-[#0e1126]/85 border-b border-[#e2e0ed] dark:border-[#26283f]"><div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between"><div className="flex items-center gap-3"><button onClick={() => router.back()} className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#e6e6ff] dark:hover:bg-[#1f2447]" aria-label="Back"><ArrowLeft className="w-5 h-5" /></button><div><div className="flex items-center gap-2"><Radio className={`w-4 h-4 ${tracking ? 'text-[#2fbf71] animate-pulse' : 'text-[#777585]'}`} /><h1 className="text-base font-extrabold">Trip Guide</h1><span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#e6e6ff] text-[#4a40c1] dark:bg-[#26283f] dark:text-[#c4c0ff]">Step {activeTrip.currentStepIndex + 1} of {steps.length}</span></div><p className="text-xs text-[#777585] dark:text-[#918f9f] truncate max-w-[220px]">{activeTrip.origin} → {activeTrip.destination}</p></div></div><button onClick={() => setShowEndDialog(true)} className="px-3.5 py-1.5 rounded-full border border-[#e2e0ed] dark:border-[#30334a] text-xs font-semibold">End Trip</button></div></div>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left Column: Live Status HUD & Active Action Card */}
-        <div className="lg:col-span-5 space-y-4">
-          {/* Active Navigation HUD Banner */}
-          <div className="p-5 rounded-[28px] bg-gradient-to-br from-[#4a40c1] via-[#635bdb] to-[#8a63f0] text-white shadow-lg space-y-3 relative overflow-hidden">
-            <div className="flex items-center justify-between text-xs text-white/80 font-semibold">
-              <span className="flex items-center gap-1.5">
-                <Radio className="w-4 h-4 animate-pulse text-[#2fbf71]" />
-                CURRENT ACTION
-              </span>
-              <span>{progressPercent}% Complete</span>
-            </div>
-
-            {/* Progress Bar */}
-            <div className="w-full h-2 rounded-full bg-black/20 overflow-hidden">
-              <div 
-                className="h-full bg-[#2fbf71] rounded-full transition-all duration-500"
-                style={{ width: `${progressPercent}%` }}
-              />
-            </div>
-
-            <div className="pt-2">
-              <div className="flex items-center gap-2 text-xs uppercase font-extrabold tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full w-fit mb-1.5">
-                {currentLeg.mode.toUpperCase()} {currentLeg.routeName && `• ${currentLeg.routeName}`}
-              </div>
-              <h2 className="text-xl sm:text-2xl font-extrabold leading-snug">
-                {currentLeg.instructions || `${currentLeg.from} → ${currentLeg.to}`}
-              </h2>
-            </div>
-
-            <div className="pt-2 border-t border-white/20 flex items-center justify-between text-xs text-white/90">
-              <div>
-                <span className="opacity-75 block text-[10px]">NEXT TRANSFER / STOP</span>
-                <span className="font-bold">{currentLeg.to}</span>
-              </div>
-              <div className="text-right">
-                <span className="opacity-75 block text-[10px]">TIME REMAINING</span>
-                <span className="font-bold">~{currentLeg.durationMinutes} mins</span>
-              </div>
-            </div>
-
-            {/* Quick Action Button for this step */}
-            <button
-              onClick={() => handleStepComplete(currentStepIndex)}
-              className="w-full mt-2 py-3 rounded-full bg-white text-[#4a40c1] font-bold text-xs shadow-md hover:bg-white/95 transition-all flex items-center justify-center gap-2"
-            >
-              <Check className="w-4 h-4" />
-              Mark Step as Done
-            </button>
-          </div>
-
-          {/* Simulated Real-Time Transit Map Canvas */}
-          <div className="relative w-full h-64 rounded-[26px] overflow-hidden bg-gradient-to-br from-[#121630] via-[#1c2242] to-[#0c0f24] shadow-md border border-[#26283f]">
-            {/* SVG Corridor */}
-            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 400 250">
-              {/* Route Path */}
-              <path 
-                d="M 50 200 L 120 150 L 220 120 L 320 80" 
-                stroke="#635bdb" 
-                strokeWidth="6" 
-                strokeLinecap="round" 
-                fill="none" 
-              />
-              <path 
-                d="M 50 200 L 120 150 L 220 120 L 320 80" 
-                stroke="#ffffff" 
-                strokeWidth="2" 
-                strokeLinecap="round" 
-                fill="none" 
-              />
-
-              {/* Stops Nodes */}
-              <circle cx="50" cy="200" r="6" fill="#2fbf71" stroke="#ffffff" strokeWidth="2" />
-              <text x="50" y="222" fill="#ffffff" fontSize="9" textAnchor="middle">Origin</text>
-
-              <circle cx="120" cy="150" r="7" fill="#635bdb" stroke="#ffffff" strokeWidth="2" />
-              <text x="120" y="172" fill="#c4c0ff" fontSize="9" textAnchor="middle">Karond</text>
-
-              {/* Pulsing Active Location */}
-              <circle cx="170" cy="135" r="14" fill="#635bdb" opacity="0.3" className="animate-ping" />
-              <circle cx="170" cy="135" r="7" fill="#2fbf71" stroke="#ffffff" strokeWidth="2.5" />
-              <text x="170" y="118" fill="#86efac" fontSize="9" fontWeight="bold" textAnchor="middle">You are here</text>
-
-              <circle cx="220" cy="120" r="7" fill="#f5a524" stroke="#ffffff" strokeWidth="2" />
-              <text x="220" y="142" fill="#fde68a" fontSize="9" textAnchor="middle">Lalghati (Transfer)</text>
-
-              <circle cx="320" cy="80" r="7" fill="#2fbf71" stroke="#ffffff" strokeWidth="2" />
-              <text x="320" y="65" fill="#86efac" fontSize="9" fontWeight="bold" textAnchor="middle">Lake View</text>
-            </svg>
-
-            <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#1b1e34]/90 backdrop-blur-md border border-[#30334a] text-[11px] font-bold text-white flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#2fbf71] animate-pulse" />
-              <span>Simulated Speed: 28 km/h</span>
-            </div>
-
-            <div className="absolute bottom-3 right-3">
-              <button
-                onClick={() => setShowChangePlanModal(true)}
-                className="px-3.5 py-1.5 rounded-full bg-[#1b1e34]/90 text-white border border-[#30334a] text-xs font-semibold hover:bg-[#635bdb] transition-colors"
-              >
-                Change Plan / Missed Stop
-              </button>
-            </div>
-          </div>
+        <div className="lg:col-span-5 space-y-4"><section className="p-5 rounded-[28px] bg-gradient-to-br from-[#4a40c1] via-[#635bdb] to-[#8a63f0] text-white shadow-lg space-y-3"><div className="flex items-center justify-between text-xs text-white/80 font-semibold"><span className="flex items-center gap-1.5"><Navigation className="w-4 h-4" />CURRENT STEP</span><span>{progressPercent}% complete</span></div><div className="w-full h-2 rounded-full bg-black/20 overflow-hidden"><div className="h-full bg-[#2fbf71] rounded-full transition-all" style={{ width: `${progressPercent}%` }} /></div>{currentLeg ? <><div className="pt-2"><span className="text-xs uppercase font-extrabold bg-white/20 px-2.5 py-0.5 rounded-full">{currentLeg.mode}{currentLeg.routeName ? ` • ${currentLeg.routeName}` : ''}</span><h2 className="text-xl font-extrabold leading-snug mt-2">{currentLeg.instructions}</h2></div><div className="pt-2 border-t border-white/20 flex items-center justify-between text-xs"><div><span className="opacity-75 block text-[10px]">NEXT WAYPOINT</span><span className="font-bold">{currentLeg.to}</span></div><div className="text-right"><span className="opacity-75 block text-[10px]">ESTIMATED STEP TIME</span><span className="font-bold">{currentLeg.durationMinutes === null ? 'Unavailable' : `~${currentLeg.durationMinutes} min`}</span></div></div><button onClick={() => markStepComplete(activeTrip.currentStepIndex)} disabled={activeTrip.completedStepIndexes.includes(activeTrip.currentStepIndex)} className="w-full mt-2 py-3 rounded-full bg-white text-[#4a40c1] font-bold text-xs disabled:opacity-60">{activeTrip.completedStepIndexes.includes(activeTrip.currentStepIndex) ? 'Step completed' : 'Mark Step as Done'}</button></> : <p>All available journey steps are complete.</p>}</section>
+          <section className="rounded-[26px] overflow-hidden bg-white dark:bg-[#1b1e34] border border-[#e2e0ed] dark:border-[#30334a] shadow-sm"><div className="h-44 flex flex-col items-center justify-center gap-2 bg-[#e8edfb] dark:bg-[#090c21] p-5 text-center"><MapPin className="w-6 h-6 text-[#4a40c1]" /><p className="text-sm font-semibold">Map preview unavailable</p><p className="text-xs text-[#777585] dark:text-[#918f9f]">This route has no published geometry or configured map provider.</p></div><div className="p-4 space-y-3"><p className="text-xs text-[#474554] dark:text-[#c8c4d6]">Location tracking uses your device position only. Raasta does not receive or store your coordinates.</p>{locationStatus === 'error' && <p role="status" className="text-xs text-red-600">{locationError}</p>}{locationStatus === 'active' && <p role="status" className="text-xs text-[#1e824c] dark:text-[#2fbf71]">{hasLocation ? 'Location updates are active.' : 'Waiting for a location update…'} Off-route detection is unavailable without route geometry.</p>}<div className="flex gap-2">{tracking ? <button onClick={stopTracking} className="flex-1 rounded-full bg-[#e6e6ff] dark:bg-[#26283f] px-4 py-2.5 text-xs font-bold text-[#4a40c1] dark:text-[#c4c0ff]">Stop Location</button> : <button onClick={startTracking} disabled={locationStatus === 'requesting'} className="flex-1 rounded-full bg-[#4a40c1] px-4 py-2.5 text-xs font-bold text-white disabled:opacity-60"><LocateFixed className="inline h-3.5 w-3.5 mr-1" />{locationStatus === 'requesting' ? 'Requesting permission…' : 'Start Location'}</button>}<button onClick={() => setShowReplanInfo(true)} className="flex-1 rounded-full border border-[#e2e0ed] dark:border-[#30334a] px-3 py-2.5 text-xs font-bold">Change Plan</button></div></div></section>
         </div>
-
-        {/* Right Column: Interactive Step-by-Step Guidance List */}
-        <div className="lg:col-span-7 space-y-4">
-          <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold text-[#161a33] dark:text-[#dfe0fe]">
-              Journey Progress Checklist
-            </h3>
-            <span className="text-xs text-[#777585] dark:text-[#918f9f]">
-              Tap any step to mark complete
-            </span>
-          </div>
-
-          <div className="space-y-3">
-            {steps.map((leg, index) => {
-              const isDone = completedSteps.includes(index);
-              const isCurrent = currentStepIndex === index;
-
-              return (
-                <div
-                  key={leg.id || index}
-                  onClick={() => handleStepComplete(index)}
-                  className={`p-4 sm:p-5 rounded-[24px] border cursor-pointer transition-all shadow-sm ${
-                    isCurrent
-                      ? 'bg-white dark:bg-[#1b1e34] border-[#635bdb] ring-2 ring-[#635bdb]/20'
-                      : isDone
-                      ? 'bg-[#f1effc]/50 dark:bg-[#171a2f]/50 border-[#e2e0ed] dark:border-[#26283f] opacity-80'
-                      : 'bg-white dark:bg-[#1b1e34] border-[#e2e0ed] dark:border-[#30334a]'
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-start gap-3">
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
-                        isDone
-                          ? 'bg-[#2fbf71] text-white'
-                          : isCurrent
-                          ? 'bg-[#635bdb] text-white animate-pulse'
-                          : 'bg-[#e2e0ed] dark:bg-[#26283f] text-[#777585]'
-                      }`}>
-                        {isDone ? <Check className="w-4 h-4" /> : index + 1}
-                      </div>
-
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-[#777585] dark:text-[#918f9f]">
-                            {leg.mode}
-                          </span>
-                          {leg.routeName && (
-                            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[#e6e6ff] text-[#4a40c1] dark:bg-[#26283f] dark:text-[#c4c0ff]">
-                              {leg.routeName}
-                            </span>
-                          )}
-                          {isCurrent && (
-                            <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#2fbf71]/15 text-[#1e824c] dark:text-[#2fbf71]">
-                              Active Now
-                            </span>
-                          )}
-                        </div>
-
-                        <h4 className={`text-sm font-bold mt-1 ${isDone ? 'line-through text-[#777585]' : 'text-[#161a33] dark:text-[#dfe0fe]'}`}>
-                          {leg.instructions || `${leg.from} to ${leg.to}`}
-                        </h4>
-
-                        <p className="text-xs text-[#777585] dark:text-[#918f9f] mt-1">
-                          From: {leg.from} • To: {leg.to}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="text-right shrink-0">
-                      <span className="text-xs font-bold text-[#4a40c1] dark:text-[#c4c0ff]">
-                        {leg.durationMinutes} min
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        <section className="lg:col-span-7 space-y-4"><div className="flex items-center justify-between"><h2 className="text-base font-bold">Journey Progress</h2><span className="text-xs text-[#777585]">Mark steps manually</span></div><div className="space-y-3">{steps.map((leg, index) => { const done = activeTrip.completedStepIndexes.includes(index); const current = activeTrip.currentStepIndex === index; return <button type="button" key={leg.id} onClick={() => markStepComplete(index)} disabled={done} className={`w-full text-left p-4 sm:p-5 rounded-[24px] border transition-all shadow-sm ${current ? 'bg-white dark:bg-[#1b1e34] border-[#635bdb] ring-2 ring-[#635bdb]/20' : done ? 'bg-[#f1effc]/50 dark:bg-[#171a2f]/50 border-[#e2e0ed] dark:border-[#26283f] opacity-80' : 'bg-white dark:bg-[#1b1e34] border-[#e2e0ed] dark:border-[#30334a]'}`}><div className="flex items-start justify-between gap-3"><div className="flex items-start gap-3"><span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${done ? 'bg-[#2fbf71] text-white' : current ? 'bg-[#635bdb] text-white' : 'bg-[#e2e0ed] dark:bg-[#26283f]'}`}>{done ? <CheckCircle2 className="w-4 h-4" /> : <Circle className="w-4 h-4" />}</span><div><span className="text-[11px] font-bold uppercase tracking-wider text-[#777585] dark:text-[#918f9f]">{leg.mode}{leg.routeName ? ` • ${leg.routeName}` : ''}{current ? ' • Active step' : ''}</span><h3 className="text-sm font-bold mt-1">{leg.instructions}</h3><p className="text-xs text-[#777585] dark:text-[#918f9f] mt-1">From: {leg.from} • To: {leg.to}</p></div></div><span className="text-xs font-bold text-[#4a40c1] dark:text-[#c4c0ff]">{leg.durationMinutes === null ? 'Unavailable' : `~${leg.durationMinutes} min`}</span></div></button>; })}</div></section>
       </div>
-
-      {/* SOS Emergency Modal */}
-      {showSOSModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="w-full max-w-sm bg-white dark:bg-[#1b1e34] rounded-[28px] p-6 shadow-2xl border border-[#ba1a1a]/40 text-center space-y-4">
-            <div className="w-14 h-14 rounded-full bg-[#ffdad6] text-[#ba1a1a] flex items-center justify-center mx-auto">
-              <ShieldAlert className="w-8 h-8" />
-            </div>
-
-            <div className="space-y-1">
-              <h3 className="font-extrabold text-lg text-[#ba1a1a]">Emergency Transit Helpline</h3>
-              <p className="text-xs text-[#777585] dark:text-[#918f9f]">
-                Official Bhopal Transit & Safety Control numbers
-              </p>
-            </div>
-
-            <div className="space-y-2 text-left">
-              <div className="p-3 rounded-xl bg-[#fbf8ff] dark:bg-[#121630] border border-[#e2e0ed] dark:border-[#30334a] flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-bold text-[#161a33] dark:text-[#dfe0fe]">Bhopal Smart City Control</p>
-                  <p className="text-[11px] text-[#777585]">1800-233-0014 (Toll Free)</p>
-                </div>
-                <a href="tel:18002330014" className="p-2 rounded-full bg-[#2fbf71] text-white">
-                  <Phone className="w-4 h-4" />
-                </a>
-              </div>
-
-              <div className="p-3 rounded-xl bg-[#fbf8ff] dark:bg-[#121630] border border-[#e2e0ed] dark:border-[#30334a] flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-bold text-[#161a33] dark:text-[#dfe0fe]">Women Safety Helpline</p>
-                  <p className="text-[11px] text-[#777585]">1090 (24x7 Helpline)</p>
-                </div>
-                <a href="tel:1090" className="p-2 rounded-full bg-[#ba1a1a] text-white">
-                  <Phone className="w-4 h-4" />
-                </a>
-              </div>
-            </div>
-
-            <button
-              onClick={() => setShowSOSModal(false)}
-              className="w-full py-2.5 rounded-full bg-[#f1effc] dark:bg-[#26283f] text-xs font-bold text-[#161a33] dark:text-white"
-            >
-              Close
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Change Plan / Missed Stop Modal */}
-      {showChangePlanModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="w-full max-w-sm bg-white dark:bg-[#1b1e34] rounded-[28px] p-6 shadow-2xl border border-[#e2e0ed] dark:border-[#30334a] space-y-4">
-            <h3 className="font-extrabold text-base text-[#161a33] dark:text-[#dfe0fe]">
-              Need to Change Route?
-            </h3>
-            <p className="text-xs text-[#777585] dark:text-[#918f9f]">
-              If you missed your stop at Lalghati or decided to take an alternate auto/bus, we can re-plan your route from your current location.
-            </p>
-
-            <div className="space-y-2">
-              <button
-                onClick={() => {
-                  setShowChangePlanModal(false);
-                  router.push(`/plan?to=${encodeURIComponent(journey.title)}`);
-                }}
-                className="w-full py-2.5 rounded-full bg-[#4a40c1] text-white text-xs font-bold"
-              >
-                Re-calculate from Current Stop
-              </button>
-              <button
-                onClick={() => setShowChangePlanModal(false)}
-                className="w-full py-2.5 rounded-full bg-[#f1effc] dark:bg-[#26283f] text-xs font-semibold text-[#777585]"
-              >
-                Continue Current Plan
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Trip Complete Summary Modal */}
-      {showEndModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="w-full max-w-sm bg-white dark:bg-[#1b1e34] rounded-[32px] p-6 text-center shadow-2xl border border-[#2fbf71]/40 space-y-4">
-            <div className="w-16 h-16 rounded-full bg-[#2fbf71]/15 text-[#1e824c] dark:text-[#2fbf71] flex items-center justify-center mx-auto">
-              <CheckCircle2 className="w-10 h-10" />
-            </div>
-
-            <div className="space-y-1">
-              <h3 className="font-extrabold text-xl text-[#161a33] dark:text-[#dfe0fe]">
-                Journey Completed!
-              </h3>
-              <p className="text-xs text-[#777585] dark:text-[#918f9f]">
-                You arrived at your destination safely using Bhopal public transit.
-              </p>
-            </div>
-
-            {/* Impact stats */}
-            <div className="p-4 rounded-2xl bg-[#fbf8ff] dark:bg-[#121630] border border-[#e2e0ed] dark:border-[#30334a] grid grid-cols-2 gap-3 text-center">
-              <div>
-                <span className="text-[11px] text-[#777585] block">CO₂ Saved</span>
-                <span className="text-base font-extrabold text-[#2fbf71]">~1.8 kg</span>
-              </div>
-              <div>
-                <span className="text-[11px] text-[#777585] block">Fare Spent</span>
-                <span className="text-base font-extrabold text-[#4a40c1] dark:text-[#c4c0ff]">₹{journey.totalFare}</span>
-              </div>
-            </div>
-
-            <button
-              onClick={handleFinishTrip}
-              className="w-full py-3 rounded-full bg-[#4a40c1] text-white text-xs font-bold shadow-md hover:bg-[#3b2fb3] transition-colors"
-            >
-              View in My Trips History
-            </button>
-          </div>
-        </div>
-      )}
+      {showEndDialog && <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60"><div className="w-full max-w-sm rounded-[28px] bg-white dark:bg-[#1b1e34] p-6 text-center space-y-4"><h2 className="text-lg font-bold">End this trip?</h2><p className="text-xs text-[#777585]">Location tracking will stop. This session-only trip will be cleared and no trip history will be saved.</p><div className="flex gap-2"><button onClick={() => setShowEndDialog(false)} className="flex-1 rounded-full bg-[#f1effc] dark:bg-[#26283f] py-2.5 text-xs font-bold">Continue trip</button><button onClick={endTrip} className="flex-1 rounded-full bg-[#ba1a1a] py-2.5 text-xs font-bold text-white">End trip</button></div></div></div>}
+      {showReplanInfo && <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60"><div className="w-full max-w-sm rounded-[28px] bg-white dark:bg-[#1b1e34] p-6 space-y-4"><h2 className="text-lg font-bold">Route changes unavailable</h2><p className="text-xs text-[#777585]">Replanning needs route geometry and current-location search support, which are not connected yet. You can end this trip and plan another published route.</p><button onClick={() => setShowReplanInfo(false)} className="w-full rounded-full bg-[#4a40c1] py-2.5 text-xs font-bold text-white">Close</button></div></div>}
     </main>
   );
 }

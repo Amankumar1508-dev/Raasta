@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { 
   ArrowRight, 
@@ -18,47 +18,62 @@ import {
   Check
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { BHOPAL_STOPS, BHOPAL_PLACES, TRAVEL_ALERTS } from '../../data/mockData';
+import type { TransitSearchItem } from '../../types';
 
 export default function PlanPage() {
   const router = useRouter();
   const { t, recentSearches, addRecentSearch, clearRecentSearches } = useApp();
 
-  const [origin, setOrigin] = useState('Bhanpur Bridge');
-  const [destination, setDestination] = useState('Lake View / Boat Club');
+  const [origin, setOrigin] = useState('');
+  const [destination, setDestination] = useState('');
   const [activeInput, setActiveInput] = useState<'origin' | 'destination' | null>(null);
   const [timeMode, setTimeMode] = useState<'now' | 'depart' | 'arrive'>('now');
   const [transitPreference, setTransitPreference] = useState<'all' | 'bus' | 'metro' | 'walk'>('all');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [suggestions, setSuggestions] = useState<TransitSearchItem[]>([]);
+  const [suggestionsLoading, setSuggestionsLoading] = useState(false);
+  const [suggestionsError, setSuggestionsError] = useState<string | null>(null);
+  const currentQuery = activeInput === 'origin' ? origin : activeInput === 'destination' ? destination : '';
+  const visibleSuggestions = currentQuery.trim().length >= 2 ? suggestions : [];
 
-  // Suggestions pool based on stops and places
-  const allSuggestions = useMemo(() => {
-    const stops = BHOPAL_STOPS.map((s) => ({
-      id: s.id,
-      name: s.name,
-      nameHi: s.nameHi,
-      type: s.type,
-      hint: s.landmarkHint || 'Transit Stop',
-    }));
-    const places = BHOPAL_PLACES.map((p) => ({
-      id: p.id,
-      name: p.name,
-      nameHi: p.nameHi,
-      type: 'place',
-      hint: p.area,
-    }));
-    return [...stops, ...places];
-  }, []);
+  useEffect(() => {
+    const destinationFromLink = new URLSearchParams(window.location.search).get('to');
+    const timer = window.setTimeout(() => {
+      if (destinationFromLink && !destination.trim()) setDestination(destinationFromLink.slice(0, 100));
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [destination]);
 
-  const filteredSuggestions = useMemo(() => {
-    const query = activeInput === 'origin' ? origin : activeInput === 'destination' ? destination : '';
-    if (!query.trim()) return allSuggestions.slice(0, 6);
-    return allSuggestions.filter((item) =>
-      item.name.toLowerCase().includes(query.toLowerCase()) ||
-      item.nameHi.includes(query) ||
-      item.hint.toLowerCase().includes(query.toLowerCase())
-    ).slice(0, 6);
-  }, [activeInput, origin, destination, allSuggestions]);
+  useEffect(() => {
+    const query = currentQuery.trim();
+    if (query.length < 2) {
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      setSuggestionsLoading(true);
+      setSuggestionsError(null);
+      try {
+        const response = await fetch(`/api/search?q=${encodeURIComponent(query)}`, { signal: controller.signal });
+        const payload = await response.json();
+        if (!response.ok || !payload.success) throw new Error(payload.error?.message || 'Suggestions are unavailable.');
+        setSuggestions(payload.data.items as TransitSearchItem[]);
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          setSuggestions([]);
+          setSuggestionsError(error instanceof Error ? error.message : 'Suggestions are unavailable.');
+        }
+      } finally {
+        if (!controller.signal.aborted) setSuggestionsLoading(false);
+      }
+    }, 250);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [currentQuery]);
 
   const handleSwap = () => {
     const temp = origin;
@@ -68,8 +83,7 @@ export default function PlanPage() {
   };
 
   const handleUseCurrentLocation = () => {
-    setOrigin('Current Location (Bhopal)');
-    setActiveInput(null);
+    setErrorMessage('Current-location routing is not connected yet. Enter a published stop or place instead.');
   };
 
   const handleSelectSuggestion = (name: string) => {
@@ -79,11 +93,6 @@ export default function PlanPage() {
       setDestination(name);
     }
     setActiveInput(null);
-    setErrorMessage(null);
-  };
-
-  const handlePreset = (dest: string) => {
-    setDestination(dest);
     setErrorMessage(null);
   };
 
@@ -99,7 +108,7 @@ export default function PlanPage() {
     }
     setErrorMessage(null);
     addRecentSearch(origin.trim(), destination.trim());
-    router.push(`/results?from=${encodeURIComponent(origin.trim())}&to=${encodeURIComponent(destination.trim())}&priority=${transitPreference}`);
+    router.push(`/results?from=${encodeURIComponent(origin.trim())}&to=${encodeURIComponent(destination.trim())}&mode=${transitPreference}`);
   };
 
   return (
@@ -230,7 +239,11 @@ export default function PlanPage() {
                         Close
                       </button>
                     </div>
-                    {filteredSuggestions.map((item) => (
+                    {currentQuery.trim().length < 2 && <p className="px-3 py-3 text-xs text-[#777585] dark:text-[#918f9f]">Enter at least two characters to search published stops and places.</p>}
+                    {suggestionsLoading && <p className="px-3 py-3 text-xs text-[#777585] dark:text-[#918f9f]">Searching published locations…</p>}
+                    {suggestionsError && <p className="px-3 py-3 text-xs text-red-600">{suggestionsError}</p>}
+                    {!suggestionsLoading && !suggestionsError && currentQuery.trim().length >= 2 && visibleSuggestions.length === 0 && <p className="px-3 py-3 text-xs text-[#777585] dark:text-[#918f9f]">No published matches found.</p>}
+                    {visibleSuggestions.map((item) => (
                       <button
                         key={item.id}
                         type="button"
@@ -334,7 +347,7 @@ export default function PlanPage() {
                     }`}
                   >
                     <Train className="w-3.5 h-3.5" />
-                    <span>Metro Preferred</span>
+                    <span>Metro Only</span>
                   </button>
                   <button
                     type="button"
@@ -360,25 +373,6 @@ export default function PlanPage() {
                 <ArrowRight className="w-4 h-4" />
               </button>
             </form>
-          </div>
-
-          {/* Quick Preset Destinations */}
-          <div className="bg-white/80 dark:bg-[#1b1e34]/80 border border-[#e2e0ed] dark:border-[#30334a] rounded-[24px] p-5">
-            <div className="text-xs font-bold text-[#777585] dark:text-[#918f9f] uppercase tracking-wider mb-3">
-              Frequent Bhopal Hubs
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {['Bhopal Junction Railway Station', 'Lalghati Square', 'MP Nagar Zone 1', 'Van Vihar National Park', 'Taj-ul-Masajid'].map((hub) => (
-                <button
-                  key={hub}
-                  type="button"
-                  onClick={() => handlePreset(hub)}
-                  className="px-3 py-1.5 rounded-full bg-[#f1effc] dark:bg-[#26283f] text-[#4a40c1] dark:text-[#c4c0ff] text-xs font-semibold hover:opacity-85 transition-opacity"
-                >
-                  {hub}
-                </button>
-              ))}
-            </div>
           </div>
 
           {/* Recent Searches */}
@@ -426,105 +420,24 @@ export default function PlanPage() {
             <div className="p-4 border-b border-[#e2e0ed] dark:border-[#30334a] flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-bold text-[#161a33] dark:text-[#dfe0fe]">
-                  Bhopal Transit Corridor Map
+                  Route Map
                 </h3>
                 <span className="text-[11px] text-[#777585] dark:text-[#918f9f]">
-                  Interactive preview of central transit lines
+                  Map preview is not available yet
                 </span>
               </div>
               <span className="px-2 py-0.5 rounded-full bg-[#2fbf71]/15 text-[#2fbf71] text-[10px] font-bold">
-                Live Grid
+                Unavailable
               </span>
             </div>
 
-            {/* Stylized SVG Map */}
-            <div className="relative h-72 sm:h-80 w-full bg-[#e8edfb] dark:bg-[#090c21] overflow-hidden flex items-center justify-center">
-              <svg className="w-full h-full" viewBox="0 0 400 300" fill="none">
-                {/* Upper Lake (Bhojtal) shape */}
-                <path
-                  d="M 40 180 Q 90 140 150 170 T 210 210 Q 170 260 100 250 Z"
-                  fill="#9fc2f5"
-                  className="dark:fill-[#1a2d54]"
-                  opacity="0.75"
-                />
-                <text x="75" y="210" fill="#3b5998" className="dark:fill-[#6e91d6]" fontSize="11" fontWeight="700">
-                  Upper Lake
-                </text>
-
-                {/* Lower Lake */}
-                <path
-                  d="M 230 190 Q 260 170 290 195 T 270 230 Z"
-                  fill="#9fc2f5"
-                  className="dark:fill-[#1a2d54]"
-                  opacity="0.6"
-                />
-
-                {/* Transit Route Polylines */}
-                {/* Bus Route 311 (Purple Line) */}
-                <path
-                  d="M 60 40 L 130 90 L 170 140 L 220 180 L 160 210"
-                  stroke="#635bdb"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                  strokeDasharray="6 3"
-                />
-
-                {/* Metro Orange Line */}
-                <path
-                  d="M 280 80 L 290 140 L 310 200 L 320 260"
-                  stroke="#f5a524"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                />
-
-                {/* Key Stop Nodes */}
-                {/* Bhanpur */}
-                <circle cx="60" cy="40" r="6" fill="#4a40c1" stroke="#fff" strokeWidth="2" />
-                <text x="70" y="44" fill="#161a33" className="dark:fill-white" fontSize="10" fontWeight="600">
-                  Bhanpur
-                </text>
-
-                {/* Lalghati */}
-                <circle cx="130" cy="90" r="7" fill="#635bdb" stroke="#fff" strokeWidth="2" />
-                <text x="142" y="94" fill="#161a33" className="dark:fill-white" fontSize="10" fontWeight="700">
-                  Lalghati Hub
-                </text>
-
-                {/* Kamla Park */}
-                <circle cx="220" cy="180" r="6" fill="#2fbf71" stroke="#fff" strokeWidth="2" />
-                <text x="230" y="184" fill="#161a33" className="dark:fill-white" fontSize="10" fontWeight="600">
-                  Kamla Park
-                </text>
-
-                {/* Lake View Destination */}
-                <circle cx="160" cy="210" r="7" fill="#e5484d" stroke="#fff" strokeWidth="2" />
-                <text x="110" y="235" fill="#e5484d" fontSize="10" fontWeight="700">
-                  Lake View / Boat Club
-                </text>
-
-                {/* MP Nagar */}
-                <circle cx="290" cy="140" r="6" fill="#8a63f0" stroke="#fff" strokeWidth="2" />
-                <text x="302" y="144" fill="#161a33" className="dark:fill-white" fontSize="10" fontWeight="600">
-                  MP Nagar
-                </text>
-              </svg>
-
-              {/* Map Legend Floating Tag */}
-              <div className="absolute bottom-2 left-2 bg-white/85 dark:bg-[#1b1e34]/90 backdrop-blur-md px-2.5 py-1.5 rounded-xl border border-[#e2e0ed] dark:border-[#30334a] text-[10px] space-y-1">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-1 bg-[#635bdb] rounded-full" />
-                  <span className="text-[#474554] dark:text-[#c8c4d6]">Bus 311 (Lake View)</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-1 bg-[#f5a524] rounded-full" />
-                  <span className="text-[#474554] dark:text-[#c8c4d6]">Metro Orange Line</span>
-                </div>
-              </div>
+            <div className="relative h-72 sm:h-80 w-full bg-[#e8edfb] dark:bg-[#090c21] flex items-center justify-center p-8 text-center">
+              <p className="max-w-sm text-sm text-[#474554] dark:text-[#c8c4d6]">A map will appear when a map provider and published route geometry are available.</p>
             </div>
 
             <div className="p-3.5 bg-[#f8f9fc] dark:bg-[#171a2f] border-t border-[#e2e0ed] dark:border-[#30334a] flex items-center justify-between text-xs">
-              <span className="text-[#777585] dark:text-[#918f9f]">Preview route on map</span>
-              <span className="font-semibold text-[#4a40c1] dark:text-[#c4c0ff]">Bhopal Central Corridor</span>
+              <span className="text-[#777585] dark:text-[#918f9f]">Route geometry</span>
+              <span className="font-semibold text-[#4a40c1] dark:text-[#c4c0ff]">Unavailable</span>
             </div>
           </div>
 
@@ -532,31 +445,9 @@ export default function PlanPage() {
           <div className="bg-white dark:bg-[#1b1e34] border border-[#e2e0ed] dark:border-[#30334a] rounded-[28px] p-5">
             <div className="flex items-center gap-2 text-xs font-bold text-[#f5a524] uppercase tracking-wider mb-3">
               <AlertCircle className="w-4 h-4" />
-              <span>Verified Travel Advisories</span>
+              <span>Service Advisories</span>
             </div>
-            <div className="space-y-3">
-              {TRAVEL_ALERTS.map((alert) => (
-                <div
-                  key={alert.id}
-                  className="p-3.5 rounded-2xl bg-[#f8f9fc] dark:bg-[#0e1126] border border-[#e2e0ed] dark:border-[#26283f]"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <h4 className="text-xs font-bold text-[#161a33] dark:text-[#dfe0fe]">
-                      {alert.title}
-                    </h4>
-                    <span className="text-[10px] text-[#777585] dark:text-[#918f9f] shrink-0">{alert.postedAt}</span>
-                  </div>
-                  <p className="text-[11px] text-[#474554] dark:text-[#c8c4d6] mt-1 leading-relaxed">
-                    {alert.description}
-                  </p>
-                  {alert.affectedRoute && (
-                    <span className="inline-block mt-2 px-2 py-0.5 rounded-full bg-[#e6e6ff] text-[#4a40c1] dark:bg-[#26283f] dark:text-[#c4c0ff] text-[10px] font-bold">
-                      Affects: {alert.affectedRoute}
-                    </span>
-                  )}
-                </div>
-              ))}
-            </div>
+            <p className="rounded-2xl bg-[#f8f9fc] dark:bg-[#0e1126] border border-[#e2e0ed] dark:border-[#26283f] p-3.5 text-[11px] text-[#474554] dark:text-[#c8c4d6]">Service alerts are not connected to this search view yet.</p>
           </div>
         </div>
       </div>

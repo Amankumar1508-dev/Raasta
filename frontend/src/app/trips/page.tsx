@@ -79,14 +79,14 @@ export default function MyTripsPage() {
                   Trip In Progress
                 </span>
               </div>
-              <span className="text-xs text-white/80 font-semibold">
-                Est. {activeTrip.totalDurationMinutes} mins remaining
+            <span className="text-xs text-white/80 font-semibold">
+                Step {Math.min(activeTrip.currentStepIndex + 1, activeTrip.journey.legs.length)} of {activeTrip.journey.legs.length}
               </span>
             </div>
 
-            <h3 className="text-xl font-extrabold">{activeTrip.title}</h3>
+            <h3 className="text-xl font-extrabold">{activeTrip.origin} → {activeTrip.destination}</h3>
             <p className="text-xs text-white/90 mt-1">
-              Fare: ₹{activeTrip.totalFare} • {activeTrip.transferCount} transfer • {activeTrip.walkingDistanceMeters}m walk
+              {activeTrip.journey.transferCount} transfers • {activeTrip.journey.walkingDistanceMeters}m walk • Fare unavailable
             </p>
 
             <div className="mt-4 flex items-center gap-3">
@@ -235,14 +235,12 @@ export default function MyTripsPage() {
                           Details
                         </Link>
                         <button
-                          onClick={() => {
-                            setActiveTrip(journey);
-                            router.push('/live-trip');
-                          }}
-                          className="px-4 py-1.5 rounded-full bg-[#4a40c1] text-white text-xs font-bold hover:bg-[#3b2fb3] transition-colors shadow-xs flex items-center gap-1"
+                          disabled
+                          title="Start a trip from current published route results instead"
+                          className="px-4 py-1.5 rounded-full bg-gray-300 dark:bg-[#30334a] text-gray-600 dark:text-[#918f9f] text-xs font-bold cursor-not-allowed flex items-center gap-1"
                         >
                           <Play className="w-3.5 h-3.5 fill-current" />
-                          Start
+                          Demo route
                         </button>
                       </div>
                     </div>
